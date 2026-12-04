@@ -52,33 +52,33 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
 }
 /* Map the shared character-page roles onto NODY's native controls.
    The continuous document owns section boundaries and keeps disclosures in flow. */
-.ig-nody .profile-layout { align-items: start; }
-.ig-nody .notebook .native-image { display: flow-root; }
-.ig-nody .notebook .native-image:not([open]) > summary { aspect-ratio: 832 / 1216; }
-.ig-nody .notebook .native-image:not([open]) #portrait {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .profile-layout { align-items: start; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .notebook .native-image { display: flow-root; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .notebook .native-image:not([open]) > summary { aspect-ratio: 832 / 1216; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .notebook .native-image:not([open]) #portrait {
   aspect-ratio: 832 / 1216;
   object-fit: cover;
   max-width: 100%;
 }
-.ig-nody .notebook figcaption > span,
-.ig-nody .world-card > .world-number { color: var(--muted); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .notebook figcaption > span,
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-card > .world-number { color: var(--muted); }
 
-.ig-nody #profile .profile-pane {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-pane {
 
 
   --folder-inset: 10px;
   max-height: 380px;
 }
-.ig-nody #profile .profile-detail-title {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-title {
   display: table;
   margin: 0;
   padding: 0 1px 3px;
   border-bottom: 3px solid var(--pink);
 
 }
-.ig-nody #profile .profile-facts { gap: 5px 6px; }
-.ig-nody #profile .profile-facts--expanded { grid-template-columns: minmax(0, 1fr); }
-.ig-nody #profile .profile-fact {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-facts { gap: 5px 6px; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-facts--expanded { grid-template-columns: minmax(0, 1fr); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-fact {
   display: grid;
   grid-template-columns: 3em minmax(0, 1fr);
   align-items: stretch;
@@ -86,7 +86,7 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   padding: 0;
   overflow: hidden;
 }
-.ig-nody #profile .profile-fact dt {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-fact dt {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -94,23 +94,23 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   background: var(--blue);
   border-right: 1px solid var(--blue);
 }
-.ig-nody #profile .profile-fact:is(:nth-child(4n+1), :nth-child(4n+4)) dt {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-fact:is(:nth-child(4n+1), :nth-child(4n+4)) dt {
   background: var(--pink);
   border-color: var(--pink);
 }
-.ig-nody #profile .profile-fact--expanded {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-fact--expanded {
   grid-template-columns: 5.25em minmax(0, 1fr);
   background: var(--white);
   border-color: var(--blue);
 }
-.ig-nody #profile .profile-fact--expanded dt { padding-inline: 4px; background: var(--bluepaper); }
-.ig-nody #profile :is(.profile-fact dt, .profile-group-title, .profile-relation-label) {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-fact--expanded dt { padding-inline: 4px; background: var(--bluepaper); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile :is(.profile-fact dt, .profile-group-title, .profile-relation-label) {
 
 
 
   color: var(--ink);
 }
-.ig-nody #profile :is(.profile-fact dd, .profile-detail-line, .profile-relation-copy) {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile :is(.profile-fact dd, .profile-detail-line, .profile-relation-copy) {
   min-width: 0;
   margin: 0;
   padding: 5px var(--folder-inset);
@@ -119,8 +119,8 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
 
   overflow-wrap: anywhere;
 }
-.ig-nody #profile .profile-detail-group { padding: 0; }
-.ig-nody #profile .profile-group-title {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-group { padding: 0; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-group-title {
   display: block;
   margin: 0;
   padding: 0 var(--folder-inset);
@@ -129,16 +129,16 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   border: 0;
   box-shadow: inset 0 -1px var(--blue);
 }
-.ig-nody #profile .profile-detail-group:nth-child(even) .profile-group-title { box-shadow: inset 0 -1px var(--pink); }
-.ig-nody #profile .profile-detail-line:not(:last-child) { box-shadow: inset 0 -1px var(--blue); }
-.ig-nody #profile .profile-relation {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-group:nth-child(even) .profile-group-title { box-shadow: inset 0 -1px var(--pink); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-line:not(:last-child) { box-shadow: inset 0 -1px var(--blue); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-relation {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: stretch;
   padding: 0;
   overflow: hidden;
 }
-.ig-nody #profile .profile-relation-label {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-relation-label {
   display: flex;
   align-items: center;
   margin: 0;
@@ -147,78 +147,78 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   border: 0;
   border-right: 1px solid var(--blue);
 }
-.ig-nody :is(#profile, #start, #npc) > .section-heading {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) :is(#profile, #start, #npc) > .section-heading {
   padding-inline: 12px;
   background: var(--pinkpaper);
   border: 1px solid var(--blue);
 }
-.ig-nody :is(#profile, #start, #npc) > .section-heading::after {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) :is(#profile, #start, #npc) > .section-heading::after {
   content: "";
   flex: 1;
   border-top: 1px solid var(--blue);
 }
-.ig-nody .page-masthead > h1 {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .page-masthead > h1 {
   display: table;
   background: linear-gradient(transparent 62%, var(--pink) 62% 92%, transparent 92%);
 }
-.ig-nody .page-masthead > span:first-child {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .page-masthead > span:first-child {
   display: block;
   width: fit-content;
 
 }
-.ig-nody .page-masthead > p { word-break: keep-all; }
-.ig-nody .world-panorama .native-image:not([open]) img {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .page-masthead > p { word-break: keep-all; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-panorama .native-image:not([open]) img {
   width: 100%;
   aspect-ratio: 498 / 118;
   min-height: min(35vw, 136px);
   object-fit: cover;
 }
-.ig-nody #world .world-intro { display: block; margin: 0 0 20px; }
-.ig-nody #world .world-lead { min-height: 0; margin: 0; text-align: left; }
-.ig-nody #world .world-room-photo { min-height: 0; transform: none; }
-.ig-nody #world .world-room-photo img { height: auto; aspect-ratio: 3 / 2; }
-.ig-nody #world .world-card:first-child { display: flow-root; }
-.ig-nody #world .world-card:first-child > .world-room-photo {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-intro { display: block; margin: 0 0 20px; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-lead { min-height: 0; margin: 0; text-align: left; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-room-photo { min-height: 0; transform: none; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-room-photo img { height: auto; aspect-ratio: 3 / 2; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-card:first-child { display: flow-root; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-card:first-child > .world-room-photo {
   float: right;
   width: min(44%, 340px);
   margin: 0 0 6px 16px;
 }
 
 @media (max-width: 700px) {
-  .ig-nody :is(#profile, #start, #npc) > .section-heading { padding-inline: 10px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) :is(#profile, #start, #npc) > .section-heading { padding-inline: 10px; }
 }
 @media (min-width: 1200px) {
-  .ig-nody :is(#profile, #start, #npc) > .section-heading {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) :is(#profile, #start, #npc) > .section-heading {
     margin-bottom: 14px;
     padding-block: 10px;
   }
-  .ig-nody #profile .profile-layout { grid-template-columns: minmax(230px, 26%) minmax(0, 1fr); gap: 20px; }
-  .ig-nody #profile .profile-right { min-width: 0; }
-  .ig-nody #profile .profile-tab {   padding: 4px 7px; }
-  .ig-nody #profile .profile-pane {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-layout { grid-template-columns: minmax(230px, 26%) minmax(0, 1fr); gap: 20px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-right { min-width: 0; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-tab {   padding: 4px 7px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-pane {
 
 
     --folder-inset: 12px;
   }
-  .ig-nody #profile .profile-fact:not(.profile-fact--expanded) { grid-template-columns: 3.65rem minmax(0, 1fr); }
-  .ig-nody #profile :is(.profile-fact dt, .profile-fact dd, .profile-detail-line) { padding-block: 7px; }
-  .ig-nody #profile .records-heading { margin: 17px 0 6px; }
-  .ig-nody #profile .records-heading > span { display: none; }
-  .ig-nody #record-list { gap: 8px; align-items: start; }
-  .ig-nody #record-list > details {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-fact:not(.profile-fact--expanded) { grid-template-columns: 3.65rem minmax(0, 1fr); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile :is(.profile-fact dt, .profile-fact dd, .profile-detail-line) { padding-block: 7px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .records-heading { margin: 17px 0 6px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .records-heading > span { display: none; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list { gap: 8px; align-items: start; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details {
     padding: 0;
     border-color: var(--blue);
     container-type: normal;
   }
-  .ig-nody #record-list > details:nth-child(2) { border-color: var(--pink); }
-  .ig-nody #record-list > details > summary {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details:nth-child(2) { border-color: var(--pink); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details > summary {
     display: grid;
     position: relative;
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 4px 10px;
     padding: 11px 20px 11px 10px;
   }
-  .ig-nody #record-list > details > summary::after {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details > summary::after {
     content: "";
     position: absolute;
     top: 17px;
@@ -229,9 +229,9 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
     border-width: 0 1px 1px 0;
     transform: rotate(45deg);
   }
-  .ig-nody #record-list > details[open] > summary::after { transform: rotate(225deg); }
-  .ig-nody #record-list .record-front { display: contents; visibility: visible; }
-  .ig-nody #record-list .record-art {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details[open] > summary::after { transform: rotate(225deg); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list .record-front { display: contents; visibility: visible; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list .record-art {
     display: block;
     position: static;
     grid-area: 1 / 1 / span 2;
@@ -243,13 +243,13 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
     border-right: 1px solid var(--blue);
     transform: none;
   }
-  .ig-nody #record-list > details:nth-child(2) .record-art { border-color: var(--pink); }
-  .ig-nody #record-list .record-front > b {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details:nth-child(2) .record-art { border-color: var(--pink); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list .record-front > b {
     grid-area: 1 / 2;
 
 
   }
-  .ig-nody #record-list :is(.record-front > span:not(.record-doc), .record-back) {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list :is(.record-front > span:not(.record-doc), .record-back) {
     grid-area: 2 / 2;
     margin: 0;
     padding: 0;
@@ -257,22 +257,22 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
 
     overflow-wrap: anywhere;
   }
-  .ig-nody #record-list :is(.record-doc, .record-flip),
-  .ig-nody #record-list > details[open] .record-front > span { display: none; }
-  .ig-nody #record-list > details[open] .record-back { display: block; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list :is(.record-doc, .record-flip),
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details[open] .record-front > span { display: none; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details[open] .record-back { display: block; }
 
-  .ig-nody #world .world-intro { margin-bottom: 20px; }
-  .ig-nody #world .world-lead { padding: 12px 16px; }
-  .ig-nody #world .world-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .ig-nody #world .world-card:first-child {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-intro { margin-bottom: 20px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-lead { padding: 12px 16px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-card:first-child {
     display: grid;
     grid-template-columns: minmax(145px, .72fr) minmax(0, 1.28fr);
     column-gap: 16px;
     align-content: start;
   }
-  .ig-nody #world .world-card:first-child > h3 { grid-column: 1 / -1; }
-  .ig-nody #world .world-card:first-child > :not(h3, .world-number, .world-room-photo) { grid-column: 2; }
-  .ig-nody #world .world-card:first-child > .world-room-photo {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-card:first-child > h3 { grid-column: 1 / -1; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-card:first-child > :not(h3, .world-number, .world-room-photo) { grid-column: 2; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-card:first-child > .world-room-photo {
     grid-column: 1;
     grid-row: 2 / span 3;
     width: 100%;
@@ -280,54 +280,54 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
     margin: 0;
     align-self: start;
   }
-  .ig-nody #world .world-card > h3 {  padding-right: 2.4em; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-card > h3 {  padding-right: 2.4em; }
 
-  .ig-nody #start .filmstrip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-  .ig-nody #start .opening-tab > .opening-card {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .filmstrip { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .opening-tab > .opening-card {
     grid-column: auto;
     height: auto;
     min-height: 132px;
     padding: 10px 8px;
   }
-  .ig-nody #start .opening-tab:last-child > .opening-card::before {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .opening-tab:last-child > .opening-card::before {
     inset: 0 auto auto 0;
     width: 100%;
     transform: none;
   }
-  .ig-nody #start .opening-tab:last-child > .opening-card::after {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .opening-tab:last-child > .opening-card::after {
     background: linear-gradient(0deg, var(--bluepaper) 3%, rgba(238,246,255,.96) 25%, rgba(238,246,255,.05) 75%);
   }
-  .ig-nody #npc .native-npc-tabs {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .native-npc-tabs {
     grid-template-columns: minmax(188px, 18.5%) minmax(0, 1fr);
     gap: 10px 22px;
     align-items: start;
   }
-  .ig-nody #npc .native-npc-tabs > details > :is(summary,.native-tab-selected) {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .native-npc-tabs > details > :is(summary,.native-tab-selected) {
     grid-column: 1;
     min-height: 42px;
     padding: 10px 16px 3px;
 
   }
-  .ig-nody #npc .native-npc-tabs .npc-detail {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .native-npc-tabs .npc-detail {
     grid-column: 2;
     grid-row: 1 / span 6;
     margin: 0;
   }
-  .ig-nody #npc .npc-preview { grid-template-columns: minmax(170px, 30%) minmax(0, 1fr); gap: 18px; }
-  .ig-nody #guide.guide-page { grid-template-columns: 185px minmax(0, 1fr); gap: 18px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .npc-preview { grid-template-columns: minmax(170px, 30%) minmax(0, 1fr); gap: 18px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #guide.guide-page { grid-template-columns: 185px minmax(0, 1fr); gap: 18px; }
 }
 
-.ig-nody #profile .profile-detail {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: 12px;
 }
-.ig-nody #profile .profile-detail-lines { gap: 0; }
-.ig-nody #profile .profile-detail-group .profile-detail-line,
-.ig-nody #profile .profile-detail-line { box-shadow: inset 0 -1px var(--blue); }
-.ig-nody #profile .profile-detail-line:last-child { box-shadow: none; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-lines { gap: 0; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-group .profile-detail-line,
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-line { box-shadow: inset 0 -1px var(--blue); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-line:last-child { box-shadow: none; }
 
-.ig-nody .native-arrival-note {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .native-arrival-note {
   width: fit-content;
   max-width: min(100%, 34rem);
   margin: 8px 0 0;
@@ -335,22 +335,22 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   border-radius: 5px;
   background: var(--pinkpaper);
 }
-.ig-nody .native-arrival-note > summary {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .native-arrival-note > summary {
   min-height: 32px;
   padding: 5px 9px;
 
 
 
 }
-.ig-nody .native-arrival-note > summary:focus-visible {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .native-arrival-note > summary:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: -3px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .ig-nody .native-arrival-note > summary:hover { background: var(--pink); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .native-arrival-note > summary:hover { background: var(--pink); }
 }
-.ig-nody .native-arrival-note > summary:active { background: var(--pink); }
-.ig-nody .native-arrival-note > dl {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .native-arrival-note > summary:active { background: var(--pink); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .native-arrival-note > dl {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 8px 14px;
@@ -362,26 +362,26 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
 
   word-break: keep-all;
 }
-.ig-nody .native-arrival-note dd { margin: 0; overflow-wrap: anywhere; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .native-arrival-note dd { margin: 0; overflow-wrap: anywhere; }
 
-.ig-nody #world .world-panorama > img {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-panorama > img {
   width: 100%;
   height: auto;
   aspect-ratio: 498 / 118;
   min-height: min(35vw, 136px);
   object-fit: cover;
 }
-.ig-nody .world-room-investigation > summary {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-room-investigation > summary {
   display: block;
   position: relative;
   list-style: none;
   cursor: pointer;
 }
-.ig-nody .world-room-investigation > summary::-webkit-details-marker { display: none; }
-.ig-nody .world-room-investigation > summary > span { display: block; }
-.ig-nody .world-room-investigation[open] .world-room-front,
-.ig-nody .world-room-investigation:not([open]) .world-room-back { display: none; }
-.ig-nody .world-room-investigation :is(.world-room-question, .world-room-back-arrow) {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-room-investigation > summary::-webkit-details-marker { display: none; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-room-investigation > summary > span { display: block; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-room-investigation[open] .world-room-front,
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-room-investigation:not([open]) .world-room-back { display: none; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-room-investigation :is(.world-room-question, .world-room-back-arrow) {
   position: absolute;
   top: 6px;
   right: 6px;
@@ -395,13 +395,13 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   color: var(--white);
 
 }
-.ig-nody .world-room-investigation .world-room-question {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-room-investigation .world-room-question {
   fill: var(--ink);
   stroke: var(--white);
   stroke-width: 2;
   stroke-linecap: round;
 }
-.ig-nody .world-room-investigation .world-room-caption {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .world-room-investigation .world-room-caption {
   position: absolute;
   inset: auto 0 0;
   padding: 3px 5px;
@@ -411,23 +411,23 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
 
   word-break: keep-all;
 }
-.ig-nody #start .opening-card::before {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .opening-card::before {
   background-image: var(--opening-art);
   background-position: center;
 }
-.ig-nody #start .opening-detail {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .opening-detail {
   min-width: 0;
   margin-inline: 0;
 }
 @media (min-width: 1200px) {
-  .ig-nody #record-list > details { height: auto; min-height: 0; }
-  .ig-nody #record-list > details > summary { height: auto; }
-  .ig-nody .native-arrival-note[open] { width: 100%; max-width: none; }
-  .ig-nody #world .world-panorama { margin-bottom: 0; }
-  .ig-nody #world .world-card:first-child {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details { height: auto; min-height: 0; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #record-list > details > summary { height: auto; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .native-arrival-note[open] { width: 100%; max-width: none; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-panorama { margin-bottom: 0; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-card:first-child {
     grid-template-columns: minmax(145px, .9fr) minmax(0, 1.1fr);
   }
-  .ig-nody #start .opening-tab[open] > .opening-detail {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .opening-tab[open] > .opening-detail {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
     align-items: center;
@@ -438,7 +438,7 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
     border-radius: 4px;
     background: var(--white);
   }
-  .ig-nody #start .opening-tab[open] > .opening-detail::before {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .opening-tab[open] > .opening-detail::before {
     content: "";
     grid-column: 1/-1;
     height: clamp(255px, 24vw, 320px);
@@ -446,29 +446,29 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
     border-radius: 3px 3px 0 0;
     background: var(--opening-art) 50% 53% / cover;
   }
-  .ig-nody #start .opening-detail > p { padding-inline-start: 16px; border-inline-start: 1px solid var(--blue); }
-  .ig-nody #npc .native-npc-tabs > details > :is(summary,.native-tab-selected) { height: 42px;  }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #start .opening-detail > p { padding-inline-start: 16px; border-inline-start: 1px solid var(--blue); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .native-npc-tabs > details > :is(summary,.native-tab-selected) { height: 42px;  }
 }
 
 /* Preserve the shared content roles inside the continuous NODY chapter wrappers. */
-.ig-nody .page-masthead { border-bottom: 1px solid var(--blue); }
-.ig-nody .page-masthead > h1 > .ig-heading-heart { margin-inline-start: .12em; }
-.ig-nody .site-shell:has(#jump-intro:focus) > header label[for=jump-intro],
-.ig-nody .site-shell:has(#jump-world:focus) > header label[for=jump-world],
-.ig-nody .site-shell:has(#jump-start:focus) > header label[for=jump-start],
-.ig-nody .site-shell:has(#jump-npc:focus) > header label[for=jump-npc],
-.ig-nody .site-shell:has(#jump-guide:focus) > header label[for=jump-guide],
-.ig-nody .site-shell:has(#jump-playlist:focus) > header label[for=jump-playlist] {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .page-masthead { border-bottom: 1px solid var(--blue); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .page-masthead > h1 > .ig-heading-heart { margin-inline-start: .12em; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .site-shell:has(#jump-intro:focus) > header label[for=jump-intro],
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .site-shell:has(#jump-world:focus) > header label[for=jump-world],
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .site-shell:has(#jump-start:focus) > header label[for=jump-start],
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .site-shell:has(#jump-npc:focus) > header label[for=jump-npc],
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .site-shell:has(#jump-guide:focus) > header label[for=jump-guide],
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .site-shell:has(#jump-playlist:focus) > header label[for=jump-playlist] {
   background: var(--pink);
   color: var(--ink);
   box-shadow: 0 2px 0 var(--ink);
 }
-.ig-nody #world #world-content .native-world-files {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-files {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 24px;
   align-items: start;
 }
-.ig-nody #world #world-content .native-world-file {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-file {
   display: block;
   min-width: 0;
   padding: 0;
@@ -476,90 +476,90 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   border-top: 2px solid var(--blue);
   background: var(--white);
 }
-.ig-nody #world #world-content .native-world-file:is(:nth-child(2), :nth-child(3)) { border-color: var(--pink); }
-.ig-nody #world .native-world-file .world-number { display: none; }
-.ig-nody #world #world-content .native-world-file > h3 {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-file:is(:nth-child(2), :nth-child(3)) { border-color: var(--pink); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .native-world-file .world-number { display: none; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-file > h3 {
   margin: 0;
   padding: 9px 14px;
   border: 0;
   background: var(--bluepaper);
 
 }
-.ig-nody #world #world-content .native-world-file:is(:nth-child(2), :nth-child(3)) > h3 { background: var(--pinkpaper); }
-.ig-nody #world .native-world-card-body {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-file:is(:nth-child(2), :nth-child(3)) > h3 { background: var(--pinkpaper); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .native-world-card-body {
   display: flow-root;
   padding: 12px 14px;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.ig-nody #world .native-world-card-body > p {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .native-world-card-body > p {
   margin: 0;
 
 
 }
-.ig-nody #world .native-world-card-body > p + p { margin-top: .45em; }
-.ig-nody #world .native-world-card-body > .world-room-photo {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .native-world-card-body > p + p { margin-top: .45em; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .native-world-card-body > .world-room-photo {
   float: left;
   width: min(45%, 295px);
   margin: 0 15px 6px 0;
 }
-.ig-nody #world .world-room-investigation :is(.world-room-question, .world-room-back-arrow) {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-room-investigation :is(.world-room-question, .world-room-back-arrow) {
   right: auto;
   top: auto;
   left: 8px;
   bottom: 8px;
 }
-.ig-nody #world .world-room-investigation .world-room-back-arrow { left: auto; right: 8px; bottom: 24px; }
-.ig-nody #guide #guide-tabs ~ .native-guide-panel .guide-card > h3 {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .world-room-investigation .world-room-back-arrow { left: auto; right: 8px; bottom: 24px; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #guide #guide-tabs ~ .native-guide-panel .guide-card > h3 {
   color: var(--ink);
 
 }
 @media (max-width: 800px) {
-  .ig-nody #world #world-content .native-world-files { grid-template-columns: minmax(0, 1fr); }
-  .ig-nody #world .native-world-card-body > .world-room-photo { width: min(42%, 24vw, 190px); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-files { grid-template-columns: minmax(0, 1fr); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .native-world-card-body > .world-room-photo { width: min(42%, 24vw, 190px); }
 }
 @media (min-width: 1200px) {
-  .ig-nody .page-masthead { padding-block: 8px 16px; margin-bottom: 20px; }
-  .ig-nody #npc > .section-heading {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .page-masthead { padding-block: 8px 16px; margin-bottom: 20px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc > .section-heading {
     margin-inline: -21px;
     margin-top: -21px;
   }
-  .ig-nody #guide #guide-tabs ~ .native-guide-panel > .guide-card {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #guide #guide-tabs ~ .native-guide-panel > .guide-card {
     background: var(--white);
     border-color: var(--pink);
   }
-  .ig-nody #guide #guide-tabs ~ .native-guide-panel > .guide-card > h3 { border-color: var(--pink); }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #guide #guide-tabs ~ .native-guide-panel > .guide-card > h3 { border-color: var(--pink); }
 }
 @media (max-width: 700px) {
 }
 @media (min-width: 1200px) {
 }
 
-.ig-nody #profile .profile-detail-title { justify-self: start; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #profile .profile-detail-title { justify-self: start; }
 
 /* Retained NODY selection keeps native details for changing tabs.
    The visible button in an open item does not toggle that disclosure. */
-.ig-nody details[data-retain-selection] > .native-tab-selected {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) details[data-retain-selection] > .native-tab-selected {
   display: none;
   margin: 0;
   font-family: inherit;
   text-align: left;
   cursor: default;
 }
-.ig-nody details[data-retain-selection][open] > summary { display: none; }
-.ig-nody details[data-retain-selection][open] > .native-tab-selected {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) details[data-retain-selection][open] > summary { display: none; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) details[data-retain-selection][open] > .native-tab-selected {
   display: block;
 }
-.ig-nody #opening-list details[data-retain-selection][open] > .native-tab-selected {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #opening-list details[data-retain-selection][open] > .native-tab-selected {
   display: flex;
 }
-.ig-nody details[data-retain-selection] > .native-tab-selected:focus-visible {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) details[data-retain-selection] > .native-tab-selected:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 
 /* NODY renders the cast directory with native disclosures and the shared paper frame. */
-.ig-nody #npc .npc-browser:has(.npc-tree) {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .npc-browser:has(.npc-tree) {
   grid-template-columns: 126px minmax(0,1fr);
   align-items: start;
   gap: 18px;
@@ -568,8 +568,8 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   background: none;
   box-shadow: none;
 }
-.ig-nody #npc #npc-list:has(.npc-tree) { display: block; }
-.ig-nody #npc #npc-list .npc-tree > summary {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list:has(.npc-tree) { display: block; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree > summary {
   min-height: 44px;
   padding: 10px 5px;
   color: var(--ink);
@@ -577,7 +577,7 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   font-size: var(--control, 13.5px);
   cursor: pointer;
 }
-.ig-nody #npc #npc-list .npc-tree > summary::before {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree > summary::before {
   content: "";
   display: inline-block;
   width: 12px;
@@ -587,20 +587,20 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   border-radius: 2px 1px 1px;
   box-shadow: -1px -2px 0 -1px currentColor;
 }
-.ig-nody #npc #npc-list .npc-tree[open] > summary::before { transform: skew(-17deg); }
-.ig-nody #npc #npc-list .npc-tree > div {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree[open] > summary::before { transform: skew(-17deg); }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree > div {
   display: grid;
   position: relative;
   padding-inline-start: 11px;
 }
-.ig-nody #npc #npc-list .npc-tree .wide-choice::before {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .wide-choice::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   border-inline-start: 1px solid var(--blue);
 }
-.ig-nody #npc #npc-list .npc-tree .wide-choice:last-child::before { bottom: 50%; }
-.ig-nody #npc #npc-list .npc-tree .npc-folder {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .wide-choice:last-child::before { bottom: 50%; }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .npc-folder {
   position: relative;
   align-items: center;
   justify-content: start;
@@ -613,7 +613,7 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   text-align: start;
   line-height: 1.4;
 }
-.ig-nody #npc #npc-list .npc-tree .npc-folder::before {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .npc-folder::before {
   content: "";
   position: absolute;
   inset: 50% auto auto 16px;
@@ -624,7 +624,7 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   border-radius: 1px;
   background: linear-gradient(currentColor,currentColor) center 4px/4px 1px no-repeat;
 }
-.ig-nody #npc #npc-list .npc-tree .npc-folder::after {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .npc-folder::after {
   content: "";
   position: absolute;
   inset: 50% auto auto 0;
@@ -634,38 +634,38 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   border-block-start: 1px solid var(--blue);
   background: none;
 }
-.ig-nody #npc #npc-list .npc-tree .wide-choice[open] .npc-folder {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .wide-choice[open] .npc-folder {
   font-weight: 700;
   text-decoration: underline 2px var(--pink);
   text-underline-offset: 3px;
 }
-.ig-nody #npc .npc-browser:has(.npc-tree) #npc-detail {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .npc-browser:has(.npc-tree) #npc-detail {
   border: 1px solid var(--blue);
   border-radius: 4px;
   box-shadow: 4px 4px var(--bluepaper), 5px 5px var(--blue);
 }
-.ig-nody #npc .npc-browser:has(.npc-tree) .npc-name {
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .npc-browser:has(.npc-tree) .npc-name {
   margin-block-end: 4px;
 }
 @media (max-width: 700px) {
-  .ig-nody #npc .npc-browser:has(.npc-tree) { grid-template-columns: minmax(0,1fr); gap: 9px; }
-  .ig-nody #npc #npc-list .npc-tree > div {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc .npc-browser:has(.npc-tree) { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree > div {
     grid-template-columns: repeat(3,minmax(0,1fr));
     padding-inline-start: 13px;
   }
-  .ig-nody #npc #npc-list .npc-tree > div::before {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree > div::before {
     content: "";
     position: absolute;
     inset: 0 auto 25% 0;
     border-inline-start: 1px solid var(--blue);
   }
-  .ig-nody #npc #npc-list .npc-tree .wide-choice::before,
-  .ig-nody #npc #npc-list .npc-tree .npc-folder::after { content: none; }
-  .ig-nody #npc #npc-list .npc-tree .wide-choice:nth-child(3n+1) .npc-folder::after {
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .wide-choice::before,
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .npc-folder::after { content: none; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .wide-choice:nth-child(3n+1) .npc-folder::after {
     content: "";
     inset-inline-start: -13px;
     width: 10px;
   }
-  .ig-nody #npc #npc-list .npc-tree .npc-folder { padding-inline-start: 17px; }
-  .ig-nody #npc #npc-list .npc-tree .npc-folder::before { inset-inline-start: 3px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .npc-folder { padding-inline-start: 17px; }
+  :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .npc-folder::before { inset-inline-start: 3px; }
 }
