@@ -395,5 +395,5 @@ html .page-guide .site-shell #guide #guide-panel :is(p,li,td,th,pre,.command-des
 html .page-guide .site-shell #guide #guide-panel :is(.guide-note,.guide-subnote,small,code,.copy-field-label) { font-size: var(--guide-fluid-label); }
 html .page-guide .site-shell #guide #guide-panel > .guide-topic-heading { font-size: var(--guide-fluid-topic); }
 html .page-guide .site-shell #guide #guide-tabs .guide-nav-title { font-size: var(--guide-fluid-label); }
-html .page-guide .site-shell #guide #guide-tabs button { font-size: var(--guide-fluid-control); }
+html .page-guide .site-shell #guide #guide-tabs button { font-size: var(--ig-mobile-menu-size, var(--guide-fluid-control)); }
 html .page-guide .site-shell #guide #guide-panel :is(th,td) :where(div,span,mark,strong,b,em) { font-size: inherit; line-height: inherit; }

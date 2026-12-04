@@ -1978,7 +1978,7 @@ html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .page
   }
   html.ig-responsive-route .page-starts #start .scene-caption-copy h3 { font-size: 17px; }
   html.ig-responsive-route .page-starts .scene-picker .scene-choice { min-height: 40px; grid-template-columns: 34px minmax(0,1fr); }
-  html.ig-responsive-route .page-starts .scene-picker .scene-picker-label { font-size: 15px; }
+  html.ig-responsive-route .page-starts .scene-picker .scene-picker-label { font-size: var(--ig-mobile-menu-size, 15px); }
 
   .ig-responsive-route .page-npc .npc-browser { padding: 12px; border: 2px solid var(--blue); border-radius: 6px; background: var(--bluepaper); box-shadow: 4px 4px var(--blue); }
   html.ig-responsive-route .page-npc .site-shell #npc-detail { padding: 10px; --reading: 14px; }
@@ -2351,6 +2351,7 @@ html:is(.ig-wide-route,.ig-responsive-route,:where(:has(>body>.site-shell>.ig-co
     min-width: 0;
     padding: 0 2px;
     gap: 3px;
+    font-size: var(--ig-mobile-menu-size, 15px);
   }
   .npc-directory-choice::before, .npc-directory-choice::after {content: none;}
   .npc-directory-choice:nth-child(3n + 1)::after {

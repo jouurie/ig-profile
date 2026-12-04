@@ -214,7 +214,7 @@ footer{font-size:11.5px}
 @media(max-width:700px){.hero-copy button{font-size:12.5px}}
 @media(max-width:700px){.notebook p{font-size:10.5px}}
 @media(max-width:700px){.notebook small{font-size:10.5px}}
-@media(max-width:700px){.tabs button{font-size:11.5px}}
+@media(max-width:700px){.tabs button{font-size:var(--ig-mobile-menu-size,11.5px)}}
 @media(max-width:700px){#profile-panel{font-size:12.5px}}
 @media(max-width:700px){.record-front b{font-size:11.5px}}
 @media(max-width:700px){.record-doc{font-size:10.5px}}
@@ -228,7 +228,7 @@ footer{font-size:11.5px}
 @media(max-width:430px){.notebook p{font-size:12.5px}}
 @media(max-width:430px){.notebook small{font-size:11.5px}}
 @media(max-width:430px){#profile-panel{font-size:13.5px}}
-@media(max-width:430px){.tabs button{font-size:12.5px}}
+@media(max-width:430px){.tabs:not(:where(#profile-tabs)) button{font-size:12.5px}}
 @media(max-width:430px){.player small{font-size:10.5px}}
 @media(max-width:430px){.player h3{font-size:13.5px}}
 @media(max-width:430px){.track-button b{font-size:11.5px}}

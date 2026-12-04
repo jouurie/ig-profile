@@ -40,8 +40,8 @@ html,body{cursor:url("cursor-default.svg?v=20261023q") 2 2,auto}
 @media(max-width:700px){.ig-frame-shell .site-shell>header>nav[aria-label]{scrollbar-width:none;touch-action:pan-x}.ig-frame-shell .site-shell>header>nav[aria-label]::-webkit-scrollbar{display:none}}
 .ig-frame-shell .site-shell>header>.ig-menu-arrow{display:none}
 @media(max-width:700px){
-  .ig-frame-shell .site-shell>header{position:relative}
-  .ig-frame-shell .site-shell>header{--menu-left:0px;--menu-right:0px}
+  html:is(.ig-frame-shell,.ig-frame-content){--ig-mobile-menu-size:11.5px}
+  .ig-frame-shell .site-shell>header{position:relative;--menu-left:0px;--menu-right:0px}
   .ig-frame-shell .site-shell>header:has(>.ig-menu-arrow.is-left:not(:disabled)){--menu-left:24px}
   .ig-frame-shell .site-shell>header:has(>.ig-menu-arrow.is-right:not(:disabled)){--menu-right:24px}
   .ig-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]{
@@ -52,8 +52,8 @@ html,body{cursor:url("cursor-default.svg?v=20261023q") 2 2,auto}
   }
   .ig-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{padding-inline:3px}
   .ig-frame-shell .site-shell>header>.ig-menu-arrow{position:absolute;top:var(--ig-menu-top);display:grid;place-items:center;width:24px;min-width:24px;height:var(--ig-menu-height);min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--blue);box-shadow:none;font-size:0;line-height:1;transition:color 120ms ease;-webkit-tap-highlight-color:transparent}
-  .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-left{left:0}
-  .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-right{right:0}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-left{inset-inline-start:0;justify-items:start;padding-inline-start:2px}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-right{inset-inline-end:0;justify-items:end;padding-inline-end:2px}
   .ig-frame-shell .site-shell>header>.ig-menu-arrow::before{content:"";display:block;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(-135deg)}
   .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-right::before{transform:rotate(45deg)}
   .ig-frame-shell .site-shell>header>.ig-menu-arrow:disabled{visibility:hidden}
