@@ -670,9 +670,9 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #npc #npc-list .npc-tree .npc-folder::before { inset-inline-start: 3px; }
 }
 
-/* Native anchor paging for the continuous NODY menu. */
+/* Keep paging inside the saved NODY iframe with a native disclosure. */
 #menu { overflow: visible; }
-#menu > .pager { display: none; color: var(--i); text-decoration: none; }
+#menu > .menu-paging { display: none; }
 @media (max-width: 700px) {
   :root { --ig-mobile-menu-size: 11.5px; }
   #menu { justify-content: start; gap: 1px; }
@@ -680,23 +680,31 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
 }
 @media (max-width: 415px) {
   #menu { position: relative; min-block-size: 44px; padding-inline-end: 28px; }
-  #menu:target { padding-inline: 28px 0; }
+  #menu:has(> .menu-paging[open]) { padding-inline: 28px 0; }
   #menu > label { display: grid; align-content: center; }
-  #menu > .pager:last-child,
-  #menu:target > .pager:first-child {
+  #menu > .menu-paging {
     position: absolute;
     inset-block: 0;
+    inset-inline-end: 0;
     display: grid;
-    align-items: center;
     inline-size: 28px;
   }
-  #menu > .pager:last-child { inset-inline-end: 0; justify-items: end; padding-inline-end: 2px; }
-  #menu > .pager:first-child { inset-inline-start: 0; justify-items: start; padding-inline-start: 2px; }
+  #menu > .menu-paging[open] { inset-inline: 0 auto; }
+  #menu .pager {
+    display: grid;
+    place-items: center end;
+    min-block-size: 44px;
+    padding-inline-end: 2px;
+    color: var(--i);
+    list-style: none;
+    cursor: pointer;
+  }
+  #menu .pager::-webkit-details-marker { display: none; }
+  #menu > .menu-paging[open] .pager { justify-items: start; padding-inline: 2px 0; }
   #menu > label:nth-of-type(n+6),
-  #menu:target > label:nth-of-type(-n+5),
-  #menu:target > .pager:last-child { display: none; }
-  #menu:target > label:nth-of-type(n+6) { display: grid; }
-  #menu > .pager::after {
+  #menu:has(> .menu-paging[open]) > label:nth-of-type(-n+5) { display: none; }
+  #menu:has(> .menu-paging[open]) > label:nth-of-type(n+6) { display: grid; }
+  #menu .pager::after {
     content: "";
     width: 7px;
     height: 7px;
@@ -704,9 +712,9 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
     border-width: 1px 1px 0 0;
     rotate: 45deg;
   }
-  #menu > .pager:first-child::after { rotate: -135deg; }
+  #menu > .menu-paging[open] .pager::after { rotate: -135deg; }
 }
 @media (max-width: 365px) {
   #menu > label:nth-of-type(n+5) { display: none; }
-  #menu:target > label:nth-of-type(5) { display: grid; }
+  #menu:has(> .menu-paging[open]) > label:nth-of-type(5) { display: grid; }
 }
