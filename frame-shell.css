@@ -1,0 +1,288 @@
+/* A stationary top frame and one independently scrolling content frame. */
+html.ig-frame-shell,html.ig-frame-shell body{height:100%;overflow:hidden;scrollbar-gutter:auto}
+.ig-frame-shell body{padding-right:var(--ig-content-gutter,0px)}
+.ig-frame-shell .site-shell>main,.ig-frame-shell .site-shell>footer{display:none}
+.ig-route-frame{position:fixed;top:var(--ig-chrome-height,80px);left:0;display:block;width:100%;height:calc(100dvh - var(--ig-chrome-height,80px));border:0;background:transparent}
+.ig-route-frame[hidden]{display:none}
+.ig-frame-content .site-shell>header,.ig-frame-content .ig-delight-ribbon{display:none!important}
+.ig-frame-content .site-shell>main{display:block}
+
+/* Two native pixel cursors keep the visible tip in both frames. */
+html,body{cursor:url("cursor-default.svg?v=20261023q") 2 2,auto}
+:is(button,a[href],summary,[role="button"],[role="tab"],input[type="range"]),img[data-ig-zoom]{cursor:url("cursor-action.svg") 10 2,pointer!important}
+:is(button:disabled,[aria-disabled="true"]){cursor:url("cursor-default.svg?v=20261023q") 2 2,default!important}
+
+/* The full image opens above both frames and keeps the original proportions. */
+.ig-image-viewer{width:fit-content;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:42px 12px 12px;border:1px solid var(--blue);border-radius:5px;background:var(--bg);overflow:auto;color:var(--ink)}
+.ig-image-viewer::backdrop{background:rgba(32,21,47,.7)}
+.ig-image-viewer img{display:block;max-width:calc(100vw - 58px);max-height:calc(100dvh - 100px);width:auto;height:auto;object-fit:contain;margin:auto}
+.ig-image-close{position:absolute;right:10px;top:8px;background:var(--pinkpaper);font-size:11px;min-height:26px}
+@media (hover:hover) and (pointer:fine){.ig-image-close:hover{background:var(--pink)}}@media (hover:none),(pointer:coarse),(pointer:none){.ig-image-close:active{background:var(--pink)}}
+
+/* Every scrolling surface uses the same accepted pink and blue palette. */
+:root{--ig-scroll-thumb:var(--pink,#ffb7d4);--ig-scroll-track:var(--bluepaper,#eef6ff)}
+*{scrollbar-color:var(--ig-scroll-thumb) var(--ig-scroll-track)}
+*::-webkit-scrollbar,*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background-color:var(--ig-scroll-track)}
+*::-webkit-scrollbar-thumb{background-color:var(--ig-scroll-thumb);border-radius:8px}
+@media(forced-colors:active){*{scrollbar-color:auto}*::-webkit-scrollbar,*::-webkit-scrollbar-track,*::-webkit-scrollbar-thumb,*::-webkit-scrollbar-corner{background-color:revert}}
+
+/* One brief window-opening gesture; the shared header never moves. */
+.ig-route-frame{transform-origin:50% 0}
+.ig-route-frame.ig-frame-entering{z-index:1;will-change:transform,opacity}
+
+/* Page entry settles with the frame instead of fading again in a stagger. */
+.ig-frame-content :is(.page-masthead,.page-index .hero,.page-world .world-lead,.page-starts .film,.page-npc #npc,.page-music .music-layout,.world-grid > .world-card){animation-duration:120ms;animation-delay:0ms}
+
+/* Keep the mobile page menu on one reachable row. */
+@media(max-width:700px){.ig-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]{flex-wrap:nowrap;overflow-x:auto;min-width:0}.ig-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{flex:0 0 auto;white-space:nowrap}}
+
+/* The narrow menu keeps native horizontal touch scrolling and a hidden track. */
+@media(max-width:700px){.ig-frame-shell .site-shell>header>nav[aria-label]{scrollbar-width:none;touch-action:pan-x}.ig-frame-shell .site-shell>header>nav[aria-label]::-webkit-scrollbar{display:none}}
+.ig-frame-shell .site-shell>header>.ig-menu-arrow{display:none}
+@media(max-width:700px){
+  .ig-frame-shell .site-shell>header{position:relative}
+  .ig-frame-shell .site-shell>header{--menu-left:0px;--menu-right:0px}
+  .ig-frame-shell .site-shell>header:has(>.ig-menu-arrow.is-left:not(:disabled)){--menu-left:24px}
+  .ig-frame-shell .site-shell>header:has(>.ig-menu-arrow.is-right:not(:disabled)){--menu-right:24px}
+  .ig-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]{
+    flex-basis:calc(100% - var(--menu-left) - var(--menu-right));
+    margin-inline:var(--menu-left) var(--menu-right);
+    justify-content:flex-start;
+    gap:2px;
+  }
+  .ig-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{padding-inline:3px}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow{position:absolute;top:var(--ig-menu-top);display:grid;place-items:center;width:24px;min-width:24px;height:var(--ig-menu-height);min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--blue);box-shadow:none;font-size:0;line-height:1;transition:color 120ms ease;-webkit-tap-highlight-color:transparent}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-left{left:0}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-right{right:0}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow::before{content:"";display:block;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(-135deg)}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-right::before{transform:rotate(45deg)}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow:disabled{visibility:hidden}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow:not(:disabled):active{color:var(--pink)}
+}
+@media(max-width:700px) and (hover:hover) and (pointer:fine){.ig-frame-shell .site-shell>header>.ig-menu-arrow:not(:disabled):hover{color:var(--pink)}}
+
+/* One titleless, viewport-contained image enlargement surface. */
+.ig-image-viewer{padding-top:60px;overflow:hidden}
+.ig-image-viewer img{max-height:calc(100dvh - 116px)}
+.ig-image-close{display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--ink);font-size:24px;line-height:1;font-weight:400;background:var(--pinkpaper);color:var(--ink)}
+.ig-image-close:is(:active,.is-pressed){background:var(--pink);color:var(--ink)}
+
+/* Header and route scroll are separate; offsets belong only to this viewport. */
+html.ig-frame-content{--route-start-gap:8px;scroll-padding-top:0;scroll-behavior:auto}
+
+/* Shared reading rhythm: preserve route-start alignment. */
+html.ig-frame-content .page-masthead{margin-bottom:32px}
+html.ig-frame-content #guide-tabs.guide-topic-tabs{gap:32px}
+html.ig-frame-content #guide-tabs .guide-nav-items{gap:8px}
+html.ig-frame-content .opening-detail{padding-top:16px}
+
+/* Standalone desktop edition. Let the header and its inner route frame
+   resolve the same measure, including the reserved scrollbar gutter. */
+@media (min-width: 1200px) {
+  :is(.ig-frame-shell, .ig-frame-content) .site-shell {
+    width: min(calc(100% - 80px), clamp(1100px, calc(51.667vw + 480px), 1472px));
+    --desk-gap: clamp(20px, 1.65vw, 32px);
+  }
+
+  /* The apartment door is the focal point. Width opens the hallway without
+     pushing the profile another half-screen down. */
+  .ig-frame-content .page-index .scene > img {
+    height: clamp(510px, 30vw, 554px);
+    object-fit: cover;
+    object-position: 50% 52%;
+  }
+
+  .ig-frame-content .page-index .profile-layout {
+    grid-template-columns: clamp(302px, 19vw, 350px) minmax(0, 1fr);
+    gap: var(--desk-gap);
+  }
+
+  .ig-frame-content .page-index #intro-copy > p,
+  .ig-frame-content .page-world .world-lead > p {
+    max-inline-size: 48em;
+  }
+
+  /* Panorama, then the smaller room that can be turned over. Keep both
+     illustrations on the same outer edges as the records beneath them. */
+  .ig-frame-content .page-world .world-panorama img {
+    height: clamp(350px, 24vw, 408px);
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .ig-frame-content .page-world .world-intro {
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 30vw, 510px);
+    gap: var(--desk-gap);
+  }
+
+  .ig-frame-content .page-world .world-grid {
+    column-gap: var(--desk-gap);
+  }
+
+  /* The original film has three frames per row and a final wide free start.
+     The first six frames keep their existing image proportions. */
+  .ig-frame-content .page-starts #opening-list {
+    column-gap: clamp(12px, 1.2vw, 22px);
+    row-gap: clamp(12px, 1vw, 18px);
+  }
+
+  .ig-frame-content .page-starts #opening-list > .opening-card {
+    --scene-inset: clamp(12px, 1vw, 18px);
+  }
+
+  .ig-frame-content .page-npc #npc-list {
+    gap: clamp(14px, 1.2vw, 22px);
+  }
+
+  .ig-frame-content .page-npc .npc-preview {
+    column-gap: var(--desk-gap);
+  }
+
+  .ig-frame-content .page-npc .npc-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .ig-frame-content .page-npc .npc-note { margin: 0; }
+
+  .ig-frame-content .page-guide #guide {
+    grid-template-columns: clamp(220px, 15vw, 256px) minmax(0, 1fr);
+    column-gap: var(--desk-gap);
+  }
+
+  .ig-frame-content .page-guide #guide-panel :is(.guide-card > p, .guide-list) {
+    max-inline-size: 50em;
+  }
+
+  /* Keep the cassette and its controls together, give the records two
+     ordered columns once each can comfortably accommodate a full title. */
+  .ig-frame-content .page-music .music-layout {
+    grid-template-columns: clamp(260px, 18vw, 320px) minmax(0, 1fr);
+    column-gap: var(--desk-gap);
+  }
+
+  .ig-frame-content .page-music #track-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--desk-gap);
+    align-content: start;
+  }
+}
+
+/* A fluid desktop type scale for the host and the inner route. Scope each
+   role to the desktop viewport so that embedded and mobile text keeps its
+   original stylesheet. Isolde's 18.5px reading size is the upper measure. */
+@media (min-width: 1200px) {
+  :root {
+    --ig-wide-title: clamp(2.625rem, calc(1.765rem + 1.15vw), 3.125rem);
+    --ig-wide-section: clamp(1.5rem, calc(.875rem + .84vw), 1.875rem);
+    --ig-wide-subtitle: clamp(1.18rem, calc(.66rem + .7vw), 1.5rem);
+    --ig-wide-body: clamp(1rem, calc(.74rem + .35vw), 1.15625rem);
+    --ig-wide-control: clamp(.9375rem, calc(.625rem + .42vw), 1.125rem);
+    --ig-wide-note: clamp(.8125rem, calc(.605rem + .28vw), .9375rem);
+  }
+
+  .site-shell > header .brand { font-size: var(--ig-wide-subtitle); }
+
+  .site-shell > header nav a,
+  .site-shell > header .character-switcher > summary,
+  .site-shell .hero-copy button,
+  .site-shell .intro-toolbar .intro-toggle,
+  .site-shell #profile-tabs button,
+  .site-shell #npc-list .npc-folder,
+  .site-shell #guide-tabs .guide-nav-items button,
+  .site-shell #guide-panel :is(button, summary, .guide-link),
+  .site-shell .world-card h4,
+  .site-shell .world-idea-card h4 {
+    font-size: var(--ig-wide-control);
+    line-height: 1.5;
+  }
+
+  .site-shell main .hero-copy h1,
+  .site-shell main > .page-masthead > h1 {
+    font-size: var(--ig-wide-title);
+    line-height: 1.18;
+  }
+
+  .site-shell main :is(#profile, #start, #npc, #playlist, #status) > .section-heading > h2,
+  .site-shell .world-ideas > h3 {
+    font-size: var(--ig-wide-section);
+  }
+
+  .site-shell #profile-panel h3,
+  .site-shell #npc-detail .npc-name,
+  .site-shell #opening-list .opening-card > b,
+  .site-shell #world-content .world-card > h3,
+  .site-shell #guide-panel .guide-card > h3,
+  .site-shell #guide-panel .guide-article-title,
+  .site-shell #track-title,
+  .ig-opening-preview #ig-opening-preview-title {
+    font-size: var(--ig-wide-subtitle);
+    line-height: 1.4;
+  }
+
+  .site-shell main > .page-masthead > p,
+  .site-shell #intro-copy,
+  .site-shell #intro-copy p,
+  .site-shell #tw-copy,
+  .site-shell #profile-panel :is(dd, .profile-detail-line, .profile-relation-copy),
+  .site-shell #profile-panel .profile-detail,
+  .site-shell #world-content :is(.world-lead p, .world-card p, .world-idea-card p, li),
+  .site-shell #npc-detail :is(.npc-original, .npc-note p),
+  .site-shell #opening-list .opening-card .hint,
+  .site-shell #guide-panel,
+  .site-shell #guide-panel :is(.guide-card, .guide-list, .guide-list li, .guide-table, .guide-instructions, .copy-content, .play-ideas, .command-description, .command-explainer),
+  .site-shell .status-reference :is(p, td, th),
+  .site-shell #track-list .track-button b,
+  .ig-opening-preview .ig-opening-preview-prose,
+  .ig-opening-preview .ig-opening-preview-prose p {
+    font-size: var(--ig-wide-body);
+    line-height: 1.65;
+  }
+
+  .site-shell :is(.titlebar, .tags, figcaption, .page-masthead > span, .records-heading, .record-front b, .record-back, .guide-note, .guide-nav-title),
+  .site-shell #profile-panel :is(dt, .profile-group-title, .profile-relation-label),
+  .site-shell #npc-detail :is(.npc-trait, .npc-note-label),
+  .site-shell #opening-list :is(.opening-card > small, .ig-opening-preview-button),
+  .site-shell #guide-panel :is(.guide-note, .guide-subnote, .copy-card-badge, .settings-platform-badge, .command-platform-label, code),
+  .site-shell main .section-heading > span,
+  .site-shell #track-list .track-button small,
+  .site-shell #track-artist,
+  .site-shell .player .track-original,
+  .site-shell > footer {
+    font-size: var(--ig-wide-note);
+    line-height: 1.5;
+  }
+
+  .site-shell #profile-panel { height: clamp(220px, 16vw, 294px); }
+  .site-shell #opening-list .ig-opening-preview-button { min-height: 28px; }
+  .site-shell .player #track-title { max-height: none; }
+  .site-shell #track-list .track-button { min-height: 62px; }
+}
+
+@media (min-width: 1200px) {
+  .ig-frame-shell .site-shell > header > nav[aria-label] {
+    justify-content: flex-end;
+    column-gap: clamp(6px, .6vw, 12px);
+  }
+
+  .ig-frame-content .site-shell main > .page-masthead > span:first-child,
+  .ig-frame-content .site-shell main :is(#profile, #start, #npc, #playlist) > .section-heading > span,
+  .site-shell .platform-option span,
+  .site-shell .records-heading span,
+  .site-shell .record-toggle :is(.record-doc, .record-phrase, .record-flip),
+  .site-shell .arrival-note summary,
+  .site-shell .arrival-note dt,
+  .site-shell .world-room-caption,
+  .site-shell #guide-panel .guide-card .guide-note,
+  .site-shell .player :is(.track-timeline span, .track-volume span, p) {
+    font-size: var(--ig-wide-note);
+    line-height: 1.5;
+  }
+
+  .site-shell .opening-detail :is(b, p) {
+    font-size: var(--ig-wide-body);
+    line-height: 1.65;
+  }
+}
