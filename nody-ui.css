@@ -463,10 +463,14 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   color: var(--ink);
   box-shadow: 0 2px 0 var(--ink);
 }
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) .page-index .site-shell .intro-toolbar .intro-toggle {
+  margin-inline: 0;
+}
 :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-files {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
   gap: 18px 24px;
-  align-items: start;
+  align-items: stretch;
 }
 :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-file {
   display: block;
@@ -475,6 +479,9 @@ nav[aria-label=구성]{flex-wrap:nowrap}nav[aria-label=구성] label{display:inl
   border: 0;
   border-top: 2px solid var(--blue);
   background: var(--white);
+}
+:is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-file:not(:first-child) {
+  grid-area: auto;
 }
 :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world #world-content .native-world-file:is(:nth-child(2), :nth-child(3)) { border-color: var(--pink); }
 :is(.ig-nody,:where(body:has(>.site-shell>.ig-content-scroll))) #world .native-world-file .world-number { display: none; }
