@@ -35,10 +35,10 @@ html.ig-frame-shell .site-shell > header > nav[aria-label] > a[aria-current="pag
    an open document. The narrow edition continues to use its own CSS. */
 html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) {
   scrollbar-gutter: stable both-edges;
-  --reading: clamp(17px, calc(9px + .86vw), 18.5px);
-  --label: clamp(15px, calc(9px + .64vw), 16px);
-  --control: clamp(16px, calc(8px + .9vw), 18px);
-  --subtitle: clamp(21px, calc(10px + 1.3vw), 25px);
+  --reading: clamp(17px, calc(9.5px + .625vw), 18.5px);
+  --label: clamp(15px, calc(10px + .416667vw), 16px);
+  --control: clamp(16px, calc(6px + .833333vw), 18px);
+  --subtitle: clamp(22px, calc(7px + 1.25vw), 25px);
 }
 html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell {
   box-sizing: border-box; width: min(calc(100vw - 64px), 1360px); max-width: none; margin-inline: auto; padding-inline: 0;
@@ -46,7 +46,7 @@ html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site
 html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell main {min-width: 0; padding-top: 12px;}
 html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell main > .page-masthead {margin: 0 0 20px; padding: 8px 0 16px;}
 html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell main > .page-masthead h1,
-html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell .hero-copy h1 {font-size: clamp(40px,4.4vw,50px);}
+html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell .hero-copy h1 {font-size: clamp(42px,calc(2px + 3.333333vw),50px);}
 html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell :is(.page-masthead > p,.opening-detail p,.world-card p,.world-idea-card p,.profile-detail,.profile-detail-line,.profile-relation-copy,#profile-panel dd,.npc-original p,.npc-note p) {font-size: var(--reading); line-height:1.6;}
 html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell :is(.titlebar,.section-heading > span,.tags span,.records-heading,.records-heading span,.record-doc,.record-flip,figcaption,.profile-group-title,#profile-panel dt,.arrival-note summary,.npc-trait,.npc-note-label,footer) {font-size:var(--label);line-height:1.5;}
 html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .site-shell :is(.intro-toggle,#profile-tabs button,.hero-copy button,.platform-option,.npc-folder) {font-size:var(--control);line-height:1.5;}
@@ -379,7 +379,7 @@ html:is(.ig-wide-route,:where(:has(>body>.site-shell>.ig-content-scroll))) .page
   padding: 0 0 .25em;
   border-block-end: 1px solid var(--blue);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -469,6 +469,8 @@ html:not(.ig-wide-route) .page-guide #status .status-reference-body > .guide-not
   border: 0;
   border-radius: 3px 3px 0 0;
   background: var(--profile-group-header);
+  font-size: max(var(--folder-label), var(--folder-text));
+  font-weight: 700;
 }
 .page-index .site-shell #profile-panel .profile-detail-group:not(:has(> .profile-group-title)) .profile-detail-line:not(:last-child) {
   box-shadow: inset 0 -1px var(--blue);
