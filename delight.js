@@ -36,9 +36,10 @@
       if (now - last < 100) return;
       last = now;
       if (fromContent) {
-        const box = (window.IGActiveContentFrame?.() || document.getElementById('ig-content-frame'))?.getBoundingClientRect();
+        const view = window.IGActiveContentFrame?.() || document.getElementById('ig-content-frame'), box = view?.getBoundingClientRect();
         if (!box) return;
-        x += box.left; y += box.top;
+        const big = box.width / view.offsetWidth || 1;
+        x = box.left + x * big; y = box.top + y * big;
       }
       for (let i = 0; i < 9; i++) {
         if (layer.childElementCount >= 36) layer.firstElementChild.remove();

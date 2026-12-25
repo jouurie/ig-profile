@@ -1,4 +1,5 @@
 Current menu interaction sounds
+ui-menu-page.wav was synthesized on 2026-12-20 for this site: dry filtered-noise recorder latch contacts, mono PCM, without external recordings.
 ui-menu-click.wav and ui-menu-hover.wav were synthesized for this site on 2026-10-24.
 They use short filtered-noise contacts and damped high-frequency resonances.
 No external recording is included in the current files.

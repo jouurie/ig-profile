@@ -128,8 +128,8 @@ figcaption{font-size:12.5px}
 #profile-panel h3{font-size:13.5px}
 .relation-label{font-size:12.5px}
 .relation-copy{font-size:15px}
-.records-heading{font-size:11.5px}
-.records-heading span{font-size:11.5px}
+.records-heading{font-size:12px}
+.records-heading span{font-size:12px}
 .record-toggle{font-size:11.5px}
 .record-front b{font-size:12.5px}
 .record-flip{font-size:11.5px}
@@ -158,10 +158,10 @@ footer{font-size:12.5px}
 .npc-photo-button{font-size:11.5px}
 .npc-photo-change{font-size:10.5px}
 .photo-close{font-size:12.5px}
-.page-masthead>span{font-size:11.5px}
+.page-masthead>span{font-size:12px}
 .page-masthead h1{font-size:28.5px}
 .page-masthead p{font-size:13.5px}
-footer{font-size:11.5px}
+footer{font-size:12px}
 .page-npc .npc-intro{font-size:13.5px}
 .guide-topic-tabs button{font-size:13.5px}
 .guide-card{font-size:13.5px}
@@ -236,7 +236,7 @@ footer{font-size:11.5px}
 @media(max-width:700px){.page-masthead h1{font-size:24.5px}}
 @media(max-width:700px){.setting-metric strong{font-size:16px}}
 @media(max-width:700px){.guide-topic-tabs button{font-size:12.5px}}
-@media(max-width:700px){.world-lead{font-size:13.5px}}
+@media(max-width:700px){.world-lead{font-size:14px}}
 @media(max-width:700px){.world-number{font-size:25.5px}}
 @media(max-width:430px){.page-npc .npc-intro{font-size:12.5px}}
 @media(max-width:430px){.setting-metric strong{font-size:14px}}
@@ -277,9 +277,9 @@ footer{font-size:11.5px}
 }
 @media(max-width:700px){
 #npc-detail .npc-name{font-size:18px}
-.npc-trait{font-size:11.5px}
+.npc-trait{font-size:12px}
 .npc-original{font-size:13.5px}
-.npc-note-label{font-size:11.5px}
+.npc-note-label{font-size:12px}
 #npc-detail .npc-note p{font-size:13.5px}
 .page-npc .npc-folder{font-size:13.5px}
 }
@@ -320,7 +320,7 @@ footer{font-size:11.5px}
 .page-guide .guide-table :is(th,td){font-size:15.5px}
 main :is(.guide-card,.guide-model-section)>h3{font-size:16.5px}
 main .guide-table-disclosure>summary{font-size:16.5px}
-.page-guide #guide-panel .settings-path > .site-settings-label{font-size:13.5px}
+.page-guide #guide-panel .settings-path::before{font-size:13.5px}
 .page-guide #guide-panel .settings-path li{font-size:15.5px}
 .page-guide #guide-panel .guide-card>h3{font-size:16.5px}
 .page-guide #guide-panel .guide-model-section>h3,
@@ -363,7 +363,7 @@ main .guide-table-disclosure>summary{font-size:16.5px}
 .page-guide .guide-table :is(th,td){font-size:14px}
 main :is(.guide-card,.guide-model-section)>h3{font-size:15px}
 main .guide-table-disclosure>summary{font-size:15px}
-.page-guide #guide-panel .settings-path > .site-settings-label{font-size:12.5px}
+.page-guide #guide-panel .settings-path::before{font-size:12.5px}
 .page-guide #guide-panel .settings-path li{font-size:14px}
 .page-guide #guide-panel .guide-card>h3{font-size:15px}
 .page-guide #guide-panel .guide-model-section>h3,
@@ -376,7 +376,7 @@ main .guide-table-disclosure>summary{font-size:15px}
 @media(max-width:430px){.page-guide .copy-content{font-size:12.5px}}
 @media(max-width:430px){.page-guide .guide-table th,.page-guide .guide-table td{font-size:12.5px}}
 @media(max-width:430px){.page-guide .guide-nav-title{font-size:12.5px}}
-@media(max-width:430px){.page-guide #guide-tabs .guide-nav-items button{font-size:11.5px}}
+@media(max-width:430px){.page-guide #guide-tabs .guide-nav-items button{font-size:12px}}
 @media(max-width:650px){.page-guide .guide-table-disclosure>summary::after{font-size:12.5px}}
 @media(max-width:650px){.page-guide #guide-panel .guide-table-disclosure>summary::after{font-size:12.5px}}
 /* music-player.css */
@@ -400,8 +400,8 @@ main .guide-table-disclosure>summary{font-size:15px}
 .page-music .player #track-artist{font-size:12.5px}
 .page-music .player-controls button{font-size:19px}
 .page-music .player-controls #track-play{font-size:17px}
-.page-music .track-timeline{font-size:11.5px}
-.page-music .track-volume{font-size:11.5px}
+.page-music .track-timeline{font-size:12px}
+.page-music .track-volume{font-size:12px}
 .page-music #track-repeat{font-size:11.5px}
 .page-music .player .track-original{font-size:12.5px}
 .page-music .player #player-status{font-size:12.5px}

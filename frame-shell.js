@@ -77,6 +77,7 @@
     document.documentElement.style.setProperty('--ig-content-gutter', (measure.offsetWidth - measure.clientWidth) + 'px');
     measure.remove();
     const pageMenu = shell.querySelector(':scope>header>nav[aria-label="페이지 메뉴"]');
+    let revealPageMenu = null;
     if (pageMenu) {
       const header = pageMenu.parentElement, mobileMenu = matchMedia('(max-width:700px)');
       const originalTabindex = pageMenu.getAttribute('tabindex');
@@ -92,25 +93,70 @@
       });
       pageMenu.before(arrows[0]); pageMenu.after(arrows[1]);
       const maxMenuScroll = () => Math.max(0, pageMenu.scrollWidth - pageMenu.clientWidth);
+      let layoutKey = '';
       function refreshMenu() {
-        const mobile = mobileMenu.matches, position = Math.max(0, pageMenu.scrollLeft);
-        arrows[0].disabled = !mobile || position <= 2;
-        arrows[1].disabled = !mobile || position >= maxMenuScroll() - 2;
+        const mobile = mobileMenu.matches, overflow = header.hasAttribute('data-menu-overflow');
+        const position = Math.max(0, pageMenu.scrollLeft);
+        arrows[0].disabled = !overflow || position <= 2;
+        arrows[1].disabled = !overflow || position >= maxMenuScroll() - 2;
         if (mobile) pageMenu.tabIndex = 0;
         else if (originalTabindex === null) pageMenu.removeAttribute('tabindex');
         else pageMenu.setAttribute('tabindex', originalTabindex);
         header.style.setProperty('--ig-menu-top', pageMenu.offsetTop + 'px');
         header.style.setProperty('--ig-menu-height', pageMenu.getBoundingClientRect().height + 'px');
       }
+      function pageStarts() {
+        const first = pageMenu.firstElementChild;
+        if (!first) return [];
+        const left = first.getBoundingClientRect().left;
+        return [...pageMenu.querySelectorAll('[data-menu-page-start]')].map(item => item.getBoundingClientRect().left - left);
+      }
+      revealPageMenu = item => {
+        if (!item || !header.hasAttribute('data-menu-overflow')) return;
+        const index = Number(item.dataset.menuPage), positions = pageStarts();
+        if (Number.isInteger(index) && positions[index] !== undefined) pageMenu.scrollTo({left: positions[index], behavior: 'instant'});
+      };
+      function layoutMenu() {
+        const items = [...pageMenu.children], mobile = mobileMenu.matches, headerStyle = getComputedStyle(header);
+        const available = header.clientWidth - (parseFloat(headerStyle.paddingLeft) || 0) - (parseFloat(headerStyle.paddingRight) || 0);
+        const widths = items.map(item => item.getBoundingClientRect().width);
+        const key = [mobile, available, pageMenu.clientWidth, ...widths].join('|');
+        if (key === layoutKey) { refreshMenu(); return; }
+        layoutKey = key;
+        for (const item of items) { item.style.removeProperty('margin-inline-end'); delete item.dataset.menuPage; delete item.dataset.menuPageStart; }
+        const gap = 2, natural = widths.reduce((sum, width) => sum + width, 0) + Math.max(0, items.length - 1) * gap;
+        const overflow = mobile && natural > available + 2;
+        header.toggleAttribute('data-menu-overflow', overflow);
+        if (!overflow) { pageMenu.scrollLeft = 0; refreshMenu(); return; }
+        const capacity = pageMenu.clientWidth;
+        let group = [], used = 0, page = 0;
+        const finish = () => {
+          if (!group.length) return;
+          const remaining = Math.max(0, capacity - used);
+          const spread = group.length > 1 ? gap + remaining / (group.length - 1) : 0;
+          group.forEach((item, index) => {
+            item.dataset.menuPage = String(page);
+            if (index === 0) item.dataset.menuPageStart = '';
+            item.style.marginInlineEnd = (index === group.length - 1 ? (group.length === 1 ? remaining : 0) : spread) + 'px';
+          });
+          page += 1; group = []; used = 0;
+        };
+        items.forEach((item, index) => {
+          const width = widths[index];
+          if (group.length && used + gap + width > capacity + .5) finish();
+          used += width + (group.length ? gap : 0); group.push(item);
+        });
+        finish();
+        revealPageMenu(pageMenu.querySelector('a:focus') || pageMenu.querySelector('a[aria-current="page"]'));
+        refreshMenu();
+      }
       function moveMenu(direction) {
-        const items = [...pageMenu.children], origin = items[0]?.getBoundingClientRect().left;
-        if (origin === undefined) return;
-        const positions = items.map(item => item.getBoundingClientRect().left - origin);
-        const position = Math.max(0, pageMenu.scrollLeft);
+        const positions = pageStarts(), position = Math.max(0, pageMenu.scrollLeft);
         const target = direction > 0 ? positions.find(value => value > position + 2) : positions.reverse().find(value => value < position - 2);
-        pageMenu.scrollTo({ left: Math.max(0, Math.min(maxMenuScroll(), target ?? (direction > 0 ? maxMenuScroll() : 0))), behavior: 'smooth' });
+        window.pageGlide(pageMenu, { left: target ?? (direction > 0 ? maxMenuScroll() : 0) });
       }
       pageMenu.addEventListener('scroll', refreshMenu, { passive: true });
+      pageMenu.addEventListener('focusin', event => {const link=event.target.closest('a[href]');if(link&&pageMenu.contains(link))revealPageMenu(link);});
       pageMenu.addEventListener('keydown', event => {
         if (!mobileMenu.matches || event.target !== pageMenu || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -119,11 +165,11 @@
           event.preventDefault(); pageMenu.scrollLeft = event.key === 'Home' ? 0 : maxMenuScroll(); refreshMenu();
         }
       });
-      const menuResize = new ResizeObserver(refreshMenu);
+      const menuResize = new ResizeObserver(layoutMenu);
       menuResize.observe(pageMenu); menuResize.observe(header);
-      mobileMenu.addEventListener('change', refreshMenu);
-      document.fonts?.ready.then(refreshMenu);
-      refreshMenu();
+      mobileMenu.addEventListener('change', layoutMenu);
+      document.fonts?.ready.then(layoutMenu);
+      layoutMenu();
     }
     let contentFrame = null, musicFrame = null, activeFrame = null;
     let pendingFrame = null, leavingFrame = null, entrance = null;
@@ -155,12 +201,7 @@
         else link.removeAttribute('aria-current');
       });
       const selected = pageMenu?.querySelector('a[aria-current="page"]');
-      if (selected && matchMedia('(max-width:700px)').matches) {
-        const menu = pageMenu.getBoundingClientRect();
-        const item = selected.getBoundingClientRect();
-        if (item.left < menu.left) pageMenu.scrollLeft += item.left - menu.left;
-        else if (item.right > menu.right) pageMenu.scrollLeft += item.right - menu.right;
-      }
+      if (selected && matchMedia('(max-width:700px)').matches) revealPageMenu?.(selected);
       document.title = (labels[names.indexOf(file)] || '이결 소개') + ' · 한이결.exe';
     };
     function retire(view) {
@@ -216,7 +257,7 @@
       entrance = view.animate([
         { opacity: .35, transform: 'translateY(7px) scale(.992)' },
         { opacity: 1, transform: 'translateY(0) scale(1)' }
-      ], { duration: 80, easing: 'cubic-bezier(.16,1,.3,1)' });
+      ], { duration: 80, easing: 'cubic-bezier(.161,1,.304,1)' });
       entrance.id = 'ig-window-switch';
       const running = entrance;
       running.finished.then(() => {
@@ -296,7 +337,15 @@
       navigate(next.href, false, link.classList.contains('brand'));
     });
     addEventListener('popstate', event => navigate(event.state?.igRoute || location.href, true));
-    const size = () => document.documentElement.style.setProperty('--ig-chrome-height', Math.ceil(shell.getBoundingClientRect().bottom) + 'px');
+    // 큰 모니터에서는 메뉴와 본문을 같은 비율로 키운다. 1600px까지는 그대로, 3840px에서 1.5배다.
+    // 확대된 상자의 좌표는 브라우저마다 다르게 나와서, 확대하지 않은 표지로 메뉴의 아래 끝을 잰다.
+    const foot = document.createElement('div');
+    shell.after(foot);
+    const size = () => {
+      const style = document.documentElement.style;
+      style.setProperty('--big', Math.min(1.5, Math.max(1, 1 + (innerWidth - 1600) / 4480)).toFixed(4));
+      style.setProperty('--ig-chrome-height', Math.ceil(foot.getBoundingClientRect().top) + 'px');
+    };
     const observer = new ResizeObserver(size);
     observer.observe(shell);
     addEventListener('resize', size, { passive: true });
@@ -317,7 +366,7 @@
     const seen = (window.parent.IG_CHAPTER_ACCENTS ||= new Set());
     const groups = [["rule",".page-masthead, .section-heading"],["label",".page-masthead > span, .section-heading > span, .window-caption"]];
     const routeKey = () => location.pathname;
-    const ease = 'cubic-bezier(.22,.61,.36,1)';
+    const ease = 'cubic-bezier(.221,.611,.363,1)';
 
     function play(element, frames, duration, delay, kind) {
       if (document.hidden) return;

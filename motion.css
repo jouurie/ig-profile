@@ -3,11 +3,11 @@
    Only existing normal-theme tokens are used. StatePop stays outside this scope. */
 
 @keyframes ig-window-enter {
-  from { opacity: .3; }
+  from { opacity: .303; }
   to { opacity: 1; }
 }
 @keyframes ig-panel-enter {
-  from { opacity: .35; }
+  from { opacity: .352; }
   to { opacity: 1; }
 }
 @keyframes ig-heartbeat {
@@ -17,12 +17,12 @@
   53% { transform: scale(1.1); }
 }
 @keyframes ig-notebook-float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  0%, 100% { transform: translateY(0) rotate(-2.08deg); }
   50% { transform: translateY(-4px) rotate(-.5deg); }
 }
 @keyframes ig-cassette-float {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-5px) rotate(1deg); }
+  0%, 100% { transform: translateY(0) rotate(-1.07deg); }
+  50% { transform: translateY(-5px) rotate(1.07deg); }
 }
 @keyframes ig-tada {
   0%, 100% { rotate: 0deg; }
@@ -35,11 +35,11 @@
   to { transform: translateY(0); }
 }
 @keyframes ig-record-front {
-  from { opacity: .3; transform: perspective(480px) rotateY(34deg); }
+  from { opacity: .303; transform: perspective(480px) rotateY(34.04deg); }
   to { opacity: 1; transform: perspective(480px) rotateY(0); }
 }
 @keyframes ig-record-back {
-  from { opacity: .3; transform: perspective(480px) rotateY(-34deg); }
+  from { opacity: .303; transform: perspective(480px) rotateY(-34.04deg); }
   to { opacity: 1; transform: perspective(480px) rotateY(0); }
 }
 @keyframes ig-bar-shimmer {
@@ -60,7 +60,7 @@
 /* File previews use the local entrance animations below. */
 
 .site-shell > header {
-  animation: ig-window-enter 120ms cubic-bezier(.2,.7,.3,1) both;
+  animation: ig-window-enter 119ms cubic-bezier(.203,.703,.303,1) both;
 }
 .page-masthead,
 .page-index .hero,
@@ -68,12 +68,12 @@
 .page-starts .film,
 .page-npc #npc,
 .page-music .music-layout {
-  animation: ig-window-enter 120ms cubic-bezier(.2,.7,.3,1) both;
+  animation: ig-window-enter 119ms cubic-bezier(.203,.703,.303,1) both;
 }
 .page-masthead { animation-delay: 0ms; }
 .page-index .hero { animation-delay: 0ms; }
 .world-grid > .world-card {
-  animation: ig-panel-enter 120ms ease-out both;
+  animation: ig-panel-enter 119ms ease-out both;
 }
 .world-grid > .world-card:nth-child(2) { animation-delay: 0ms; }
 .world-grid > .world-card:nth-child(3) { animation-delay: 0ms; }
@@ -91,7 +91,7 @@
 }
 .titlebar > span:last-child {
   display: inline-block;
-  transition: transform 180ms ease-out;
+  transition: transform 179ms ease-out;
 }
 @media (hover:hover) and (pointer:fine){.titlebar:hover > span:last-child { transform: translateY(-1px); }}@media (hover:none),(pointer:coarse),(pointer:none){.titlebar:active > span:last-child { transform: translateY(-1px); }}
 
@@ -99,8 +99,8 @@
 .site-shell nav a,
 .site-shell button:not(:disabled),
 .site-shell .guide-link {
-  transition: background-color 180ms ease, border-color 180ms ease,
-    box-shadow 180ms ease;
+  transition: background-color 179ms ease, border-color 179ms ease,
+    box-shadow 179ms ease;
 }
 
 .site-shell button:not(:disabled):active,
@@ -114,21 +114,21 @@
 .npc-preview,
 .guide-disclosure[open] > .disclosure-body,
 .intro-toolbar details[open] > :not(summary) {
-  animation: ig-panel-enter 120ms cubic-bezier(.2,.7,.3,1) both;
+  animation: ig-panel-enter 119ms cubic-bezier(.203,.703,.303,1) both;
 }
 #guide-panel > :nth-child(2) { animation-delay: 0ms; }
 #guide-panel > :nth-child(3) { animation-delay: 0ms; }
 
-.npc-folder,.npc-folder > .site-folder-art{animation:none;transform:none;translate:none;rotate:none;transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease}
+.npc-folder,.npc-folder::before{animation:none;transform:none;translate:none;rotate:none;transition:background-color 179ms ease,color 179ms ease,border-color 179ms ease}
 .npc-folder[aria-pressed="true"]{background-color:var(--pink)}
-.npc-folder[aria-pressed="true"] > .site-folder-art{background-color:var(--pink)}
-.record-front { animation: ig-record-front 350ms ease-out; }
-.record-back { animation: ig-record-back 350ms ease-out; }
+.npc-folder[aria-pressed="true"]::before{background-color:var(--pink)}
+.record-front { animation: ig-record-front 346ms ease-out; }
+.record-back { animation: ig-record-back 346ms ease-out; }
 .record-front,
 .record-back { transform-origin: center; backface-visibility: hidden; }
 .opening-card[aria-pressed="true"] { animation: none; }
 
-.player > :is(img,.site-cassette) { animation: ig-cassette-float 5.5s ease-in-out infinite; }
+.player > img { animation: ig-cassette-float 5.5s ease-in-out infinite; }
 .track-button[aria-pressed="true"]::before {
   display: inline-block;
   animation: ig-track-beat 1.8s ease-in-out infinite;
@@ -144,17 +144,17 @@
   .site-shell nav a:hover,
   .site-shell .guide-link:hover { translate: none; }
   .hero-copy button:hover,
-  .player-controls button:hover { animation: ig-tada 450ms ease-out; }
+  .player-controls button:hover { animation: ig-tada 448ms ease-out; }
   .notebook > figure:hover,
-  .player > :is(img,.site-cassette):hover { animation-play-state: paused; }
+  .player > img:hover { animation-play-state: paused; }
   .record-toggle:hover { box-shadow: 2px 2px 0 var(--blue); }
 }@media (hover:none),(pointer:coarse),(pointer:none){.site-shell nav a:active,
   .site-shell .guide-link:active { translate: none; }.hero-copy button:active,
-  .player-controls button:active { animation: ig-tada 450ms ease-out; }.notebook > figure:active,
-  .player > :is(img,.site-cassette):active { animation-play-state: paused; }.record-toggle:active { box-shadow: 2px 2px 0 var(--blue); }}
+  .player-controls button:active { animation: ig-tada 448ms ease-out; }.notebook > figure:active,
+  .player > img:active { animation-play-state: paused; }.record-toggle:active { box-shadow: 2px 2px 0 var(--blue); }}
 
-/* No dimensions, font sizes, iframe selectors or ancestor transforms touch
-   the original StatePop. Existing motion remains enabled independently of system preferences. */
+/* The independent StatePop iframe retains its own motion contract. */
+
 
 
 /* Profile tabs remain stationary while their content changes. */

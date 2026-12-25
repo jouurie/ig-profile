@@ -1,0 +1,10 @@
+/* 이결 사이트 올림, 누름, 등장 반응이 그리는 선. 외곽선보다 옅게 두고, 화면 배치에는 관여하지 않는다. */
+html { overflow-x: hidden; }
+.tc-layer { position: fixed; inset: 0; z-index: 140; overflow: hidden; pointer-events: none; contain: strict; }
+.tc-mark { position: absolute; overflow: visible; }
+.tc-mark * { fill: none; stroke: var(--tc-line, #e76a9f); stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.tc-run { stroke-dasharray: .42 1; opacity: .802; animation: tc-run 699ms cubic-bezier(.351,.101,.301,1) both; }
+.tc-far { stroke-width: 3; opacity: .621; animation-duration: 817ms; }
+.tc-heart { transform-box: fill-box; transform-origin: center; opacity: .601; animation: tc-heart 817ms cubic-bezier(.202,.802,.301,1) both; }
+@keyframes tc-run { from { stroke-dashoffset: .42; } to { stroke-dashoffset: -1; } }
+@keyframes tc-heart { 0% { transform: scale(.2); opacity: .703; } 30% { transform: scale(1.350); } 45% { transform: scale(1); } 62% { transform: scale(1.5); opacity: .601; } 100% { transform: scale(2.200); opacity: 0; } }

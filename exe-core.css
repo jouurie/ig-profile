@@ -1,0 +1,1096 @@
+/* LOVE_OS shared desktop and widget vocabulary.
+   The two standalone sites ship identical copies of this source. */
+:root[data-character] { --exe-reading-inset: 22px; }
+@media (max-width: 768px) {
+  :root[data-character] { --exe-reading-inset: 16px; }
+  html[data-character] body.exe-desktop-stage .site-shell #intro .hero-copy h1 { font-size:44px; line-height:1.15; font-weight:700; }
+  html[data-character] body.exe-desktop-stage.page-npc .site-shell #npc-detail.npc-dossier .npc-preview { display:grid; grid-template-columns:minmax(0,1fr); }
+  html[data-character] body.exe-desktop-stage.page-npc .site-shell #npc-detail.npc-dossier .npc-photo { float:none; width:118px; max-width:100%; margin:0 0 12px; }
+  html[data-character] body.exe-desktop-stage.page-npc .site-shell #npc-detail.npc-dossier .npc-notes { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width: 560px) { html[data-character] body.exe-desktop-stage.page-npc .site-shell #npc-detail.npc-dossier .npc-photo { width:90px; } }
+@media (max-width:430px) { :root[data-character] { --exe-hero-inset:16px; } }
+:root[data-character="igyeol"] {
+  --exe-bg: #f4f1f9;
+  --exe-grid: rgb(146 112 178 / .102);
+  --exe-surface: #faf8fe;
+  --exe-title-a: #d8c6ec;
+  --exe-title-b: #f1cde0;
+  --exe-ink: #2c243a;
+  --exe-muted: #665771;
+  --exe-accent: #a84e8a;
+  --exe-tint: #eee7f4;
+  --exe-list-tint: #f8f3fb;
+  --exe-tint-alt: #f3e7f0;
+  --exe-edge: #b3a1c3;
+  --exe-focus: #7d3264;
+}
+:root[data-character="igyeol"][data-mode="obsession"] {
+  --exe-bg: #09080d;
+  --exe-grid: rgb(198 64 112 / .082);
+  --exe-surface: #17131e;
+  --exe-title-a: #2a1426;
+  --exe-title-b: #14101c;
+  --exe-ink: #e2d8ea;
+  --exe-muted: #bbaec7;
+  --exe-accent: #e43a6c;
+  --exe-tint: #241a2a;
+  --exe-list-tint: #1d1420;
+  --exe-tint-alt: #2c1b2a;
+  --exe-edge: #59364f;
+  --exe-focus: #f28ba9;
+}
+:root[data-character="chaerin"] {
+  --exe-bg: #fffcf5;
+  --exe-grid: rgb(224 142 78 / .092);
+  --exe-surface: #fffdf9;
+  --exe-title-a: #f9dca4;
+  --exe-title-b: #fbd0c8;
+  --exe-ink: #382a22;
+  --exe-muted: #795e4d;
+  --exe-accent: #de724e;
+  --exe-tint: #fbefda;
+  --exe-list-tint: #fef9f4;
+  --exe-tint-alt: #fae6dd;
+  --exe-edge: #d6b391;
+  --exe-focus: #94452e;
+}
+:root[data-character="chaerin"][data-mode="honest"] {
+  --exe-bg: #1e1716;
+  --exe-grid: rgb(242 178 122 / .071);
+  --exe-surface: #261d1c;
+  --exe-title-a: #4a302c;
+  --exe-title-b: #332224;
+  --exe-ink: #f4e8de;
+  --exe-muted: #d0b8ac;
+  --exe-accent: #f49484;
+  --exe-tint: #3a2927;
+  --exe-list-tint: #2c211f;
+  --exe-tint-alt: #46302a;
+  --exe-edge: #785249;
+  --exe-focus: #ffc5a8;
+}
+:root[data-character] {
+  --bg: var(--exe-bg);
+  --ink: var(--exe-ink);
+  --muted: var(--exe-muted);
+  --edge: var(--exe-edge);
+  --white: var(--exe-surface);
+  --blue: var(--exe-edge);
+  --pink: var(--exe-tint-alt);
+  --bluepaper: var(--exe-tint);
+  --pinkpaper: var(--exe-tint-alt);
+  color-scheme: light;
+}
+:root[data-mode="obsession"], :root[data-mode="honest"] { color-scheme: dark; }
+html[data-character] body.exe-desktop-stage {
+  background-color: var(--exe-bg);
+  background-image: linear-gradient(var(--exe-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--exe-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--exe-ink);
+}
+html[data-character] body.exe-desktop-stage::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 236ms ease;
+}
+:root[data-mode="obsession"] body.exe-desktop-stage::after {
+  opacity: 1;
+  background: radial-gradient(ellipse, transparent 64%, rgb(0 0 0 / .243)),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .035) 0 1px, transparent 1px 4px);
+}
+:root[data-mode="honest"] body.exe-desktop-stage::after {
+  opacity: 1;
+  background: radial-gradient(circle at 72% 28%, rgb(255 196 136 / .055), transparent 55%);
+}
+html[data-character] .site-shell :is(.window, .music-layout, .film, .npc-preview, .world-dossier) {
+  background-color: var(--exe-surface);
+  border-color: var(--exe-edge);
+  color: var(--exe-ink);
+}
+html[data-character] .site-shell :is(.titlebar, .section-heading, .exe-path) {
+  background: linear-gradient(90deg, var(--exe-title-a), var(--exe-title-b));
+  color: var(--exe-ink);
+  border-color: var(--exe-edge);
+  border-radius: 0;
+}
+html[data-character] .site-shell .section-heading::after,
+html[data-character] .site-shell [data-chapter-accent-line] { display: none; }
+html[data-character] .site-shell :is(header, footer) {
+  background: var(--exe-bg);
+  color: var(--exe-ink);
+}
+html[data-character] .site-shell header nav a[aria-current="page"] {
+  background: var(--exe-tint-alt);
+  color: var(--exe-ink);
+  box-shadow: 0 2px 0 var(--exe-accent);
+}
+.exe-taskbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  min-height: 40px;
+  margin-bottom: 4px;
+  background: var(--exe-surface);
+  border: 1px solid var(--exe-edge);
+  color: var(--exe-ink);
+}
+.exe-system, .exe-tray-status, .exe-properties-label {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.exe-system { color: var(--exe-muted); }
+html[data-character] .site-shell .exe-properties-label { font-weight: 400; border: 0; }
+.exe-mode-toggle, .exe-records-toggle, .exe-file-chip {
+  border: 1px solid transparent;
+  border-radius: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--exe-ink);
+  background: var(--exe-tint);
+  font: inherit;
+}
+.exe-mode-toggle {
+  min-height: 32px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.exe-mode-toggle[aria-pressed="true"], .exe-records-toggle[aria-pressed="true"],
+.exe-file-chip[aria-selected="true"] {
+  background: var(--exe-tint-alt);
+  border-color: var(--exe-accent);
+}
+.exe-file-chip { border: 0; }
+.exe-file-chip[aria-selected="true"] {
+  outline: 1px solid var(--exe-accent);
+  outline-offset: -1px;
+}
+.exe-mode-toggle:focus-visible, .exe-records-toggle:focus-visible,
+.exe-file-chip:focus-visible, .exe-scene-pin:focus-visible {
+  outline: 2px solid var(--exe-focus);
+  outline-offset: 2px;
+}
+.exe-file-chip:hover, .exe-mode-toggle:hover, .exe-records-toggle:hover {
+  color: var(--exe-ink);
+  background: var(--exe-tint-alt);
+}
+html[data-character] .site-shell main .page-masthead.exe-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 0;
+  padding: var(--exe-reading-inset) 12px;
+  margin: 0 0 12px;
+  border: 1px solid var(--exe-edge);
+}
+html[data-character] .site-shell main .exe-path h1 {
+  order: 1;
+  margin: 0;
+  padding: 0;
+  color: var(--exe-ink);
+  background: none;
+  box-shadow: none;
+  font-size: 17.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+html[data-character] .site-shell :is(.exe-path h1,.scene-caption-copy h3) > svg.exe-role-icon { display:inline-block; width:14px; height:12px; margin-inline-end:8px; vertical-align:baseline; color:inherit; flex:none; }
+html[data-character] .site-shell main .exe-path h1::before,
+html[data-character] .site-shell main .exe-path h1::after { content: none; }
+html[data-character] .site-shell main .exe-path > span:first-child {
+  order: 0;
+  color: var(--exe-muted);
+  font: 12px/1.5 monospace;
+  letter-spacing: 0;
+}
+html[data-character] body.page-world .site-shell main .exe-path > span:first-child { color: var(--exe-ink); }
+html[data-character] .site-shell main .exe-path > p {
+  flex-basis: 100%;
+  order: 2;
+  margin: 0;
+  color: var(--exe-ink);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+html[data-character] .site-shell .exe-properties {
+  background: var(--exe-surface);
+  border: 1px solid var(--exe-edge);
+  padding: 8px;
+  border-radius: 0;
+  justify-content: flex-start;
+  gap: 4px 12px;
+}
+html[data-character] .site-shell .exe-properties .tag-row { gap: 4px; justify-content: flex-start; }
+html[data-character] .site-shell .exe-properties .tag-row > span {
+  border: 0;
+  border-radius: 0;
+  background: var(--exe-tint);
+  padding: 4px 8px;
+  box-shadow: none;
+  color: var(--exe-ink);
+  font-size: 12px;
+}
+html[data-character] .site-shell .notebook figure {
+  background-color: var(--exe-surface);
+  color: var(--exe-ink);
+}
+html[data-character] .site-shell #profile-panel .profile-facts .profile-fact {
+  background: var(--exe-surface);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-character] .site-shell #profile-panel .profile-facts .profile-fact :is(dt, dd) {
+  background: transparent;
+  color: var(--exe-ink);
+  border: 0;
+  border-radius: 0;
+}
+html[data-character] .site-shell #profile-panel .profile-facts .profile-fact dt {
+  color: var(--exe-muted);
+}
+:root:is([data-mode="obsession"],[data-mode="honest"]) .site-shell #profile-panel .profile-detail,
+:root:is([data-mode="obsession"],[data-mode="honest"]) .site-shell #profile-panel .profile-detail-line {
+  color: var(--exe-ink);
+}
+:root[data-mode="honest"] .site-shell #profile-panel .profile-detail-line {
+  color: var(--exe-ink);
+  background: var(--exe-surface);
+  border-color: var(--exe-edge);
+}
+:root[data-mode="honest"] .site-shell #profile-panel .profile-detail-title {
+  color: var(--exe-ink);
+}
+:root:is([data-mode="obsession"],[data-mode="honest"]) .site-shell #guide-panel .guide-card:has(> h3 + :not(:empty)) {
+  background: var(--exe-surface);
+  color: var(--exe-ink);
+}
+html[data-character] .site-shell #profile-panel .profile-facts .profile-fact:nth-child(even) {
+  background: var(--exe-list-tint);
+}
+html[data-character] .site-shell #profile-tabs button,
+html[data-character] .site-shell #record-list > .record-toggle {
+  border: 0;
+  box-shadow: none;
+}
+html[data-character] .site-shell #profile-tabs button[aria-selected="true"] {
+  outline: 1px solid var(--exe-accent);
+  outline-offset: -1px;
+}
+html[data-character] .site-shell #record-list > .record-toggle {
+  background-color: var(--exe-tint);
+}
+html[data-character] .site-shell #record-list > .record-toggle:nth-child(even) {
+  background-color: var(--exe-tint-alt);
+}
+.records-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.exe-records-toggle { min-height: 32px; }
+.exe-note-stack {
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--exe-surface);
+  color: var(--exe-ink);
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.exe-note-stack > * { margin: 0; }
+.exe-secret-note, .exe-tsundere-memo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--exe-focus);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 236ms ease;
+}
+.exe-tsundere-memo { font-weight: 500; background: var(--exe-tint-alt); padding: 12px; }
+.exe-surface-note { transition: opacity 236ms ease; }
+:root[data-mode="obsession"] .exe-surface-note { opacity: .721; text-decoration: line-through; }
+:root[data-mode="obsession"] .exe-secret-note,
+:root[data-mode="honest"] .exe-tsundere-memo { opacity: 1; visibility: visible; }
+.exe-scene-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 236ms ease;
+}
+:root:is([data-mode="obsession"], [data-mode="honest"]) .exe-scene-pins { opacity: 1; visibility: visible; }
+.exe-scene-pin {
+  position: absolute;
+  top: var(--pin-y);
+  left: var(--pin-x);
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--exe-accent);
+  border-radius: 0;
+  background: var(--exe-surface);
+  color: var(--exe-ink);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 8px;
+  pointer-events: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.exe-pin-note {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 100%;
+  z-index: 5;
+  display: none;
+  width: max-content;
+  max-width: min(220px, 48vw);
+  white-space: normal;
+  background: var(--exe-surface);
+  color: var(--exe-ink);
+  border: 1px solid var(--exe-edge);
+  padding: 8px;
+  word-break: keep-all;
+  line-height: 1.5;
+}
+.exe-scene-pin[aria-expanded="true"] { z-index: 6; }
+.exe-scene-pin[aria-expanded="true"] .exe-pin-note { display: block; }
+:root[data-character][data-mode="obsession"] .page-index .scene::after,
+:root[data-character][data-mode="honest"] .page-index .scene::after { background: var(--exe-bg); inset: 0 0 auto; height: var(--exe-photo-bottom, 100%); z-index: 1; }
+:root[data-character][data-mode="obsession"] .page-index .scene::after { opacity: .464; }
+:root[data-character][data-mode="honest"] .page-index .scene::after { opacity: .274; }
+:root:is([data-mode="obsession"], [data-mode="honest"]) .page-index .scene .hero-copy :is(h1, p) {
+  color: var(--exe-ink);
+  text-shadow: 0 1px 3px var(--exe-bg);
+}
+.exe-folder-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 4px;
+  padding: 8px;
+}
+.exe-folder-tabs > button { flex: 1 0 auto; }
+@media (max-width: 430px) {
+  .exe-folder-tabs { flex-direction: column; overflow: visible; }
+  .exe-folder-tabs > button { box-sizing: border-box; width: 100%; min-height: 44px; white-space: normal; }
+}
+html[data-character] .site-shell #world-content .world-dossier {
+  padding: 0;
+  border: 1px solid var(--exe-edge);
+}
+.exe-world-panel {
+  padding: 12px;
+  max-block-size: max(280px, calc(100dvh - 176px));
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.exe-world-panel[hidden], .exe-file-preview[hidden] { display: none; }
+html[data-character] .site-shell #world-content .exe-world-panel .world-stage {
+  padding: 0;
+  margin: 0 0 8px;
+  border: 0;
+}
+html[data-character] .site-shell #world-content .exe-world-panel .world-panorama {
+  margin: 0;
+  border: 0;
+}
+html[data-character] .site-shell #world-content .exe-world-panel .world-panorama img {
+  max-height: 34vh;
+  object-fit: cover;
+}
+html[data-character] .site-shell #world-content .exe-world-panel .world-intro { display: block; }
+.exe-world-files { display: grid; gap: 12px; }
+html[data-character] .site-shell #world-content .exe-world-files .world-file {
+  min-width: 0;
+  border: 0;
+  background: var(--exe-surface);
+  margin: 0;
+}
+.exe-world-files .world-file-copy { min-width: 0; }
+html[data-character] .site-shell #world-content .exe-world-files .world-file:not(:has(.world-room-photo)) > .world-file-copy {
+  display: block;
+}
+.exe-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  gap: 12px;
+  min-height: 240px;
+}
+.exe-night-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 236ms ease;
+}
+:root[data-mode="obsession"] .page-index .scene > img.exe-night-scene {
+  opacity: 1;
+  filter: none;
+}
+html[data-character="igyeol"] body.page-starts .site-shell .scene-feature .scene-picture {
+  display: block;
+  position: relative;
+  min-width: 0;
+}
+.exe-scene-art {
+  display: grid;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--exe-tint);
+}
+.exe-scene-layer {
+  display: grid;
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 219ms ease;
+}
+.exe-scene-layer.is-current { opacity: 1; z-index: 1; }
+.exe-scene-fallback {
+  grid-area: 1 / 1;
+  align-content: start;
+  padding: 16px;
+  color: var(--exe-ink);
+  background: linear-gradient(145deg, var(--exe-title-a), var(--exe-title-b));
+  font-size: 16px;
+}
+html[data-character="igyeol"] body.page-starts .site-shell .scene-feature .exe-scene-layer > .scene-image {
+  display: block;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  opacity: 0;
+}
+.exe-scene-layer.is-loaded { background: var(--exe-tint); }
+html[data-character="igyeol"] body.page-starts .site-shell .scene-feature .exe-scene-layer.is-loaded > .scene-image { opacity: 1; }
+html[data-character="igyeol"] body.page-starts .site-shell .scene-picture .read-scene {
+  position: static;
+  inset: auto;
+  transform: none;
+  z-index: 3;
+  width: calc(100% - 24px);
+  margin: 8px 12px;
+  min-block-size: 44px;
+}
+.exe-file-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 4px;
+}
+.exe-file-grid .exe-file-chip {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-align: left;
+  min-width: 0;
+}
+.exe-file-grid .exe-file-chip:not(.world-cue-file)::before {
+  content: "▤";
+  margin-inline-end: 8px;
+  color: var(--exe-muted);
+}
+.exe-existing-file-grid .world-cue-file[aria-pressed="true"] {
+  background: var(--exe-tint-alt);
+  outline: 1px solid var(--exe-accent);
+  outline-offset: -1px;
+  box-shadow: none;
+}
+html[data-character] .site-shell .exe-existing-file-grid .world-cue-table :is(tr,td,th) {
+  border: 0;
+}
+.exe-file-reader {
+  min-width: 0;
+  background: var(--exe-bg);
+  border: 1px solid var(--exe-edge);
+  max-height: 52vh;
+  overflow: auto;
+}
+.exe-file-preview {
+  padding: 12px;
+  color: var(--exe-ink);
+}
+.exe-file-preview h3 {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  background: var(--exe-tint);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.exe-file-preview .world-cue-copy {
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+html[data-character] .site-shell .page-starts .film,
+html[data-character] body.page-starts .site-shell #start > .film {
+  background: var(--exe-surface);
+  border: 1px solid var(--exe-edge);
+  padding: 8px;
+}
+html[data-character] body.page-starts .site-shell #start > .film::before,
+html[data-character] body.page-starts .site-shell #start > .film::after { display: none; }
+html[data-character] body.page-starts .site-shell .scene-picker .scene-choice,
+html[data-character] body.page-starts .site-shell .filmstrip .opening-card {
+  background: var(--exe-tint);
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: var(--exe-ink);
+  box-shadow: none;
+}
+html[data-character] .site-shell :is(.exe-mode-toggle,.exe-records-toggle,.exe-file-chip,.exe-scene-pin) {
+  transition-property: background-color, color, outline-color, opacity, transform;
+  transition-duration: 158ms;
+  transition-delay: 0ms;
+}
+html[data-character] body.page-starts .site-shell .scene-picker .scene-choice::after,
+html[data-character] body.page-starts .site-shell .filmstrip .opening-card::after {
+  background: none;
+  opacity: 0;
+  transition: none;
+}
+html[data-character] body.page-starts .site-shell .scene-picker .scene-choice::before {
+  background-color: transparent;
+  color: var(--exe-muted);
+  border: 0;
+  font-size: 12px;
+  transition: none;
+}
+html[data-character] body.page-starts .site-shell .scene-picker .scene-choice:is([aria-pressed="false"],[aria-pressed="true"]):is(:hover,:active) {
+  background-color: var(--exe-tint-alt);
+  color: var(--exe-ink);
+  box-shadow: none;
+}
+html[data-character] body.page-starts .site-shell .scene-picker .scene-choice:is([aria-pressed="false"],[aria-pressed="true"]):is(:hover,:active)::before {
+  background-color: transparent;
+  color: var(--exe-muted);
+  border: 0;
+}
+html[data-character] body.page-starts .site-shell .scene-picker .scene-choice .scene-picker-label,
+html[data-character] body.page-starts .site-shell .filmstrip .opening-card :is(b, small, .hint) {
+  background: transparent;
+  color: var(--exe-ink);
+  text-shadow: none;
+}
+html[data-character] body.page-starts .site-shell .scene-picker .scene-choice[aria-pressed="true"],
+html[data-character] body.page-starts .site-shell .filmstrip .opening-card[aria-pressed="true"] {
+  color: var(--exe-ink);
+  background: var(--exe-tint-alt);
+  border-color: var(--exe-accent);
+}
+html[data-character] body.page-starts .site-shell .scene-feature {
+  border: 0;
+  box-shadow: none;
+  background: var(--exe-surface);
+  color: var(--exe-ink);
+}
+html[data-character] .site-shell #npc-list .npc-directory-choice {
+  border: 0;
+  box-shadow: none;
+  color: var(--exe-ink);
+}
+.npc-directory-choice .npc-tree-name::after { content: ".vcf"; font-size: .85em; color: var(--exe-muted); }
+html[data-character] .site-shell #guide-tabs .guide-nav-items button,
+html[data-character] .site-shell #track-list :is(li, button) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-character] .site-shell #track-list li:nth-child(even),
+html[data-character] .site-shell #guide-tabs .guide-nav-items button:nth-child(even) {
+  background: var(--exe-list-tint);
+}
+html[data-character] .site-shell #track-list .track-button[aria-pressed="true"],
+html[data-character] .site-shell #guide-tabs .guide-nav-items button[aria-selected="true"] {
+  background: var(--exe-tint-alt);
+  color: var(--exe-ink);
+  text-decoration: none;
+}
+html[data-character] .site-shell #track-list .track-button::before {
+  color: var(--exe-muted);
+}
+.exe-level-meter {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: center;
+  align-items: end;
+  align-self: center;
+  gap: 4px;
+  height: 24px;
+  margin: 4px auto;
+  padding: 4px;
+  color: var(--exe-focus);
+}
+.exe-level-meter span {
+  display: block;
+  width: 4px;
+  height: 16px;
+  transform: scaleY(.2);
+  transform-origin: bottom;
+  background: currentColor;
+}
+.exe-level-meter.is-playing span {
+  animation: exe-level 640ms var(--beat-delay) ease-in-out infinite alternate;
+}
+:root[data-mode="obsession"] .exe-level-meter { color: var(--exe-accent); }
+@keyframes exe-level { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+@media (max-width: 700px) {
+  .exe-taskbar { flex-wrap: wrap; justify-content: space-between; }
+  .exe-system { display: none; }
+  .exe-tray-status { font-size: 12px; }
+  .exe-mode-toggle, .exe-records-toggle, .exe-scene-pin { min-height: 44px; }
+  html[data-character] .site-shell .exe-properties .tag-row { flex-wrap: wrap; }
+  html[data-character] .site-shell :is(#profile-tabs button,#guide-tabs .guide-nav-items button,.npc-directory-choice,.scene-picker .scene-choice,#door-open,.intro-toggle,.window-close,.read-scene,.npc-step,#track-repeat,#track-play,#track-mute,.character-switcher > summary) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  html[data-character] .site-shell :is(#profile-tabs button,#guide-tabs .guide-nav-items button,.intro-toggle,.character-switcher > summary,.npc-note-label) {
+    font-size: 12px;
+  }
+  html[data-character] .site-shell footer { padding-inline: 8px; }
+  .exe-world-panel { padding: 8px; }
+  .exe-explorer { grid-template-columns: minmax(0,1fr); }
+  .exe-file-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .exe-file-reader { max-height: none; }
+}
+/* Shared, approved measured role hierarchy and accessible controls. */
+html[data-character] .site-shell :is(header nav a,header .brand,footer a,details > summary,#track-prev,#track-next,#track-link,#track-repeat,#track-play,#track-mute,#profile-tabs button,#guide-tabs .guide-nav-items button,.npc-directory-choice,.scene-picker .scene-choice,#door-open,.intro-toggle,.window-close,.read-scene,.npc-step,.character-switcher > summary) {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+html[data-character] .site-shell :is(header nav a,footer a) { display: inline-flex; align-items: center; }
+html[data-character] .site-shell .titlebar:has(button:not(:disabled),a[href]) { min-height: 44px; padding-inline: 12px; }
+html[data-character] .site-shell .titlebar:not(:has(button:not(:disabled),a[href])) { min-height: 36px; padding-inline: 12px; }
+html[data-character] .site-shell .exe-surface-note { font-size: 14.5px; line-height: 1.6; }
+html[data-character] body.exe-desktop-stage .site-shell .section-heading { padding: 12px; border-inline: 0; border-block-start: 0; }
+html[data-character] body.exe-desktop-stage .site-shell main :is(#profile,#start,#npc,#playlist) > .section-heading > h2,
+html[data-character] body.exe-desktop-stage .site-shell #world-content #world-dossier-title { font-weight: 700; line-height: 1.3; }
+html[data-character] body.exe-desktop-stage .site-shell #world-content .world-file > h3 { padding: 12px; font-weight: 500; line-height: 1.3; inline-size:fit-content; max-inline-size:100%; border-block-end:0; }
+html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-detail-title,
+html[data-character] body.exe-desktop-stage .site-shell #guide #guide-panel .guide-topic-heading,
+html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs .guide-nav-title,
+html[data-character] body.exe-desktop-stage .site-shell .scene-caption-copy h3 { font-weight: 500; line-height: 1.3; }
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail .npc-name { font-weight: 500; line-height: 1.3; }
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail .npc-trait { border-width: 0; }
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier .npc-note:nth-child(even),
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier .npc-note-label { box-shadow: none; }
+html[data-character] body.exe-desktop-stage .site-shell .npc-directory-choice .npc-tree-name { padding: 4px; }
+html[data-character] body.exe-desktop-stage .site-shell #intro .hero-copy h1 { text-shadow: none; letter-spacing: .04em; font-weight: 700; }
+html[data-character] body.exe-desktop-stage .site-shell main :is(h1,h2,h3,p,li,dd,blockquote):lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-synthesis-weight: none;
+}
+html[data-character] body.exe-desktop-stage .site-shell #profile-panel :is(dd,.profile-detail-line,.profile-relation-copy),
+html[data-character] body.exe-desktop-stage .site-shell #guide #guide-panel :is(p,li),
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content :is(.world-file-copy p,.world-lead p,.world-idea-card p),
+html[data-character] body.exe-desktop-stage .site-shell #start .scene-caption-copy p,
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier :is(.npc-original p,.npc-note p),
+html[data-character] body.exe-desktop-stage .site-shell :is(.intro-panel p,.exe-surface-note,.exe-path > p) { font-weight: 500; line-height: 1.6; }
+html[data-character] body.exe-desktop-stage .site-shell #playlist #track-artist { font-weight: 500; line-height: 1.6; }
+@media (max-width: 700px) {
+  html[data-character] .site-shell footer :is(a,span),
+  html[data-character] body.exe-desktop-stage .site-shell :is(.section-heading > span,.records-heading,.record-phrase,.record-doc,.record-flip,.npc-trait,.npc-note-label,.npc-tree-name,.scene-picker-label),
+  html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-phrase,
+  html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier .npc-note-label,
+  html[data-character] body.exe-desktop-stage .site-shell #profile .arrival-note > summary,
+  html[data-character] body.exe-desktop-stage .site-shell #playlist :is(#track-elapsed,#track-duration,#track-volume-value),
+  html[data-character] body.exe-desktop-stage .site-shell #track-list small,
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs .guide-nav-title { font-size: 12px; }
+  html[data-character] body.exe-desktop-stage .site-shell #profile-panel :is(dd,.profile-detail-line,.profile-relation-copy),
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-panel :is(p,li),
+  html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content :is(.world-file-copy p,.world-lead p,.world-idea-card p),
+  html[data-character] body.exe-desktop-stage .site-shell #start .scene-caption-copy p,
+  html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier :is(.npc-original p,.npc-note p),
+  html[data-character] body.exe-desktop-stage .site-shell .intro-panel p { font-size: 14.5px; line-height: 1.6; }
+  html[data-character] body.exe-desktop-stage .site-shell #profile-panel h3,
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-panel .guide-topic-heading,
+  html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-file > h3,
+  html[data-character] body.exe-desktop-stage .site-shell #npc-detail h3,
+  html[data-character] body.exe-desktop-stage .site-shell #start .scene-caption-copy h3 { font-size: 17.5px; line-height: 1.3; }
+  html[data-character] body.exe-desktop-stage .site-shell main :is(#profile,#start,#npc,#playlist) > .section-heading > h2,
+  html[data-character] body.exe-desktop-stage .site-shell #world-content #world-dossier-title { font-size: 21px; }
+  html[data-character] body.exe-desktop-stage .site-shell #intro .hero-copy { padding: var(--exe-hero-inset,12px) 12px; }
+  html[data-character] body.exe-desktop-stage .site-shell #playlist #track-artist { font-size: 14.5px; line-height: 1.6; }
+}
+@media (min-width: 701px) and (max-width: 1199px) {
+  html[data-character] body:is(.page-starts,.page-npc) .site-shell .section-heading > span,
+  html[data-character] body:is(.page-starts,.page-npc,.page-guide) .site-shell footer :is(a,span),
+  html[data-character] body.exe-desktop-stage .site-shell #npc-detail :is(.npc-trait,.npc-note-label) { font-size: 12px; }
+  html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-fact dd,
+  html[data-character] body.exe-desktop-stage .site-shell #start .scene-caption-copy p,
+  html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier :is(.npc-original p,.npc-note p),
+  html[data-character="igyeol"] body.exe-desktop-stage .site-shell #world-content .world-file-copy p,
+  html[data-character="chaerin"] body.exe-desktop-stage .site-shell #guide-panel .guide-list li { font-size: 14.5px; line-height: 1.6; }
+  html[data-character] body.exe-desktop-stage .site-shell .scene-caption-copy h3,
+  html[data-character="chaerin"] body.exe-desktop-stage .site-shell #guide #guide-panel .guide-topic-heading { font-size: 17.5px; line-height: 1.3; }
+}
+@media (max-width: 460px) {
+  .exe-taskbar { gap: 4px; }
+  .exe-tray-status { white-space: normal; }
+  .exe-scene-pins {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: var(--exe-surface);
+    padding: 4px;
+  }
+  .exe-scene-pin {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    flex: 1 1 0;
+  }
+  .exe-pin-note { inset-inline: 0 auto; inset-block: auto 100%; }
+  .exe-scene-pin:last-child .exe-pin-note { inset-inline: auto 0; }
+}
+
+
+/* Shared route contrast, heading hierarchy and media fallback. */
+html[data-character] body.exe-desktop-stage .site-shell main .exe-path > span:first-child { color: var(--exe-ink); }
+html[data-character] .site-shell > header > nav[aria-label] > a[aria-current="page"]::after { content: none; }
+html[data-character] body.exe-desktop-stage .site-shell main .exe-path h1,
+html[data-character] body.exe-desktop-stage .site-shell #start .scene-feature .scene-caption-copy h3 { font-weight: 500; line-height: 1.3; }
+html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-detail-title,
+html[data-character] body.exe-desktop-stage .site-shell #guide #guide-panel .guide-topic-heading {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs #guide-group-commands {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier .npc-note-label {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier .npc-note { padding: var(--exe-reading-inset) 12px; }
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier :is(.npc-original p,.npc-note p) { padding: 0; max-inline-size: 34em; }
+html[data-character] body.exe-desktop-stage .site-shell > footer { padding-inline: 12px; border-block-start: 0; }
+html[data-character] body.exe-desktop-stage .site-shell main :is(#profile,#start,#npc,#playlist) > .section-heading,
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content > :is(.world-dossier,.world-ideas) > .section-heading { padding: 12px; border-inline: 0; border-block-start: 0; }
+html[data-character] body.exe-desktop-stage .site-shell :is(.exe-file-chip,#profile-tabs button) { padding-inline: 8px; }
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-room-device-caption {
+  background: var(--exe-surface);
+  color: var(--exe-ink);
+  font-size: 12px;
+}
+html[data-character] body.exe-desktop-stage.page-starts .site-shell #start .scene-feature .scene-caption { border-block-start: 0; padding-block: var(--exe-reading-inset); }
+html[data-character] body.exe-desktop-stage.page-starts .site-shell #start .scene-feature :is(.scene-picture,.exe-scene-art,.exe-scene-layer,.scene-media,.scene-media-layer) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+html[data-character] body.exe-desktop-stage.page-starts .site-shell #start .scene-feature :is(.exe-scene-fallback,.scene-media-placeholder) {
+  background: var(--exe-surface);
+  color: var(--exe-ink);
+}
+html[data-character] body.exe-desktop-stage.page-starts .site-shell #start .scene-feature :is(.exe-scene-layer,.scene-media-layer).is-loaded > :is(.exe-scene-fallback,.scene-media-placeholder) { display: none; }
+html[data-character] body.exe-desktop-stage.page-starts .site-shell #start .scene-media-placeholder small { color: var(--exe-ink); background: var(--exe-surface); font-size: 12px; }
+html[data-character] body.exe-desktop-stage .site-shell :is(.exe-mode-toggle,.exe-file-chip) { font-size: 14.5px; }
+html[data-character] body.exe-desktop-stage .site-shell #playlist #track-artist { font-size: 14.5px; line-height: 1.6; }
+@media (max-width: 1199px) {
+  html[data-character] body.exe-desktop-stage .site-shell :is(footer a,footer span,.record-doc,.record-phrase,.exe-records-toggle),
+  html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-fact dt,
+  html[data-character] body.exe-desktop-stage .site-shell #playlist :is(#track-elapsed,#track-duration,#track-volume-value),
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs .guide-nav-title { font-size: 12px; }
+}
+@media (max-width: 700px) {
+  html[data-character] body.exe-desktop-stage .site-shell #playlist #track-title { font-size: 17.5px; }
+}
+@media (min-width: 701px) {
+  html[data-character] body.exe-desktop-stage .site-shell #profile-tabs button { font-size: 14.5px; }
+}
+@media (min-width: 1200px) {
+  html[data-character] body.exe-desktop-stage .site-shell #start .scene-feature .read-scene { font-size: 14.5px; }
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs .guide-nav-title { font-size: 17.5px; }
+}
+@media (min-width: 701px) and (max-width: 1199px) {
+  html[data-character] body.exe-desktop-stage .site-shell #start .scene-picker .scene-picker-label { font-size: 14.5px; }
+  html[data-character="chaerin"]:not([data-mode="honest"]) body.page-index .site-shell #intro .hero-copy h1 {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0 .15em;
+    background: var(--exe-surface);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Preserve full reading measure when room art and prose share a mobile file. */
+@media (max-width: 768px) {
+  html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-file-copy > .world-room-photo {
+    display: block;
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 12px;
+  }
+}
+@media (min-width:701px) and (max-width:768px) { html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-file-copy > .world-room-photo { width:70%; margin-inline:auto; } }
+@media (min-width: 701px) {
+  html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content :is(.world-lead > p,.world-file-copy > p),
+  html[data-character] body.exe-desktop-stage.page-starts .site-shell #start .scene-caption-copy p,
+  html[data-character] body.exe-desktop-stage.page-guide .site-shell #guide #guide-panel .guide-list li {
+    max-inline-size: 36em;
+  }
+}
+
+/* Measured character-site hierarchy and content spacing. */
+html[data-character] body.exe-desktop-stage .site-shell > header > .brand { font-size: 17.5px; }
+html[data-character] body.exe-desktop-stage .site-shell main .exe-path h1,
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content :is(.world-card,.world-file) > h3 {
+  color: var(--exe-ink);
+  font-weight: 700;
+}
+html[data-character] body.exe-desktop-stage .site-shell main .exe-path > p,
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content :is(.world-file-copy > p,.world-card > p) { color: var(--exe-ink); font-weight: 500; }
+html[data-character="igyeol"] body.exe-desktop-stage .site-shell #guide #guide-panel .guide-list > li { color: var(--exe-ink); }
+html[data-character="igyeol"] body.exe-desktop-stage .site-shell #guide #guide-tabs .guide-nav-items button[aria-selected="true"] { box-shadow: none; }
+html[data-character] body.exe-desktop-stage .site-shell #profile .notebook > figure,
+html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-facts .profile-fact,
+html[data-character] body.exe-desktop-stage .site-shell .exe-properties,
+html[data-character] body.exe-desktop-stage .site-shell .exe-note-stack,
+html[data-character="chaerin"] body.exe-desktop-stage .site-shell .exe-properties > .cr-property-label { padding: 12px; }
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-dossier { padding-block-end: var(--exe-reading-inset); }
+html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs .guide-nav-title { border-inline-start: 0; }
+html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs { row-gap: 12px; }
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-file-copy > p { border-inline-start: 0; }
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-lead { border: 0; padding-block: var(--exe-reading-inset); }
+html[data-character] body.exe-desktop-stage .site-shell #profile .notebook::before { content: none; }
+@media (min-width:1200px) { html[data-character] body.exe-desktop-stage .site-shell #profile .notebook figcaption { margin-block-start:12px; } }
+html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-toggle > svg { border-inline-end: 0; }
+html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-doc,
+html[data-character] body.exe-desktop-stage .site-shell #start .scene-feature .scene-caption-copy h3 { border-block-end: 0; }
+html[data-character] body.exe-desktop-stage .site-shell .titlebar > span:first-child { font-size: 14.5px; }
+html[data-character] body.exe-desktop-stage .site-shell .section-heading > span { font-size: 12px; }
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail .npc-name { font-size: 30px; border-block-end: 0; }
+html[data-character] body.exe-desktop-stage .site-shell #npc-detail .npc-traits { border-block-end: 0; }
+html[data-character] body.exe-desktop-stage .site-shell #npc-directory { border-inline-start: 0; }
+html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-detail-title,
+html[data-character] body.exe-desktop-stage .site-shell #playlist #track-title,
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-file > h3 { font-size: 17.5px; }
+html[data-character] body.exe-desktop-stage .site-shell #playlist #track-title { line-height:1.3; font-weight:500; }
+html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-front > :is(b,.record-doc,.record-phrase,.record-flip,small,span),
+html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-back { font-weight:500; }
+html[data-character] body.exe-desktop-stage .site-shell #playlist .player-controls :is(#track-prev,#track-next,#track-play,#track-repeat,#track-link) { font-size:14.5px; padding:8px; }
+html[data-character] body.exe-desktop-stage .site-shell #playlist #track-list .track-button :is(b,strong) { font-weight:500; }
+html[data-character] body.exe-desktop-stage .site-shell #playlist #track-list .track-button[aria-pressed="true"] :is(b,strong) { font-weight:500; }
+html[data-character] body.exe-desktop-stage .site-shell main :is(#profile,#start,#npc,#playlist) > .section-heading > h2,
+html[data-character] body.exe-desktop-stage .site-shell #world-content #world-dossier-title { font-size: 21px; }
+@media (max-width: 1199px) {
+  html[data-character] body.exe-desktop-stage .site-shell #profile .notebook :is(figcaption,figcaption > span),
+  html[data-character] body.exe-desktop-stage .site-shell #profile :is(.records-heading,.record-phrase,.arrival-note > summary) { font-size: 12px; }
+  html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-front > b,
+  html[data-character] body.exe-desktop-stage .site-shell #playlist #track-list .track-button b { font-size: 14.5px; }
+}
+@media (min-width: 701px) {
+  html[data-character] body.exe-desktop-stage .site-shell #intro #door-open > span:not(.door-arrow),
+  html[data-character] body.exe-desktop-stage .site-shell #npc-list .npc-tree-name,
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs .guide-nav-items > button { font-size: 14.5px; }
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-panel .guide-list li,
+  html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content :is(.world-lead > p,.world-file-copy > p) { font-size: 14.5px; }
+}
+@media (min-width: 1200px) {
+  html[data-character] body.exe-desktop-stage .site-shell #profile .notebook :is(figcaption,figcaption > span),
+  html[data-character] body.exe-desktop-stage .site-shell #profile :is(.records-heading,.record-phrase,.exe-records-toggle,.arrival-note > summary),
+  html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-fact dt,
+  html[data-character] body.exe-desktop-stage .site-shell .exe-properties .tag-row > span,
+  html[data-character] body.exe-desktop-stage .site-shell :is(footer > a,footer > span),
+  html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier :is(.npc-trait,.npc-note-label),
+  html[data-character] body.exe-desktop-stage .site-shell #playlist :is(#track-elapsed,#track-duration,#track-volume-value,#track-list small) { font-size: 14.5px; }
+  html[data-character] body.exe-desktop-stage .site-shell #intro #door-open > span:not(.door-arrow),
+  html[data-character] body.exe-desktop-stage .site-shell :is(#intro-toggle,#tw-toggle),
+  html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-front > b,
+  html[data-character] body.exe-desktop-stage .site-shell #playlist #track-list .track-button b,
+  html[data-character] body.exe-desktop-stage .site-shell #npc-list .npc-tree-name,
+  html[data-character] body.exe-desktop-stage .site-shell #start .scene-picker .scene-picker-label,
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-tabs .guide-nav-items > button { font-size: 17.5px; }
+  html[data-character] body.exe-desktop-stage .site-shell #profile-panel :is(dd,.profile-detail-line,.profile-relation-copy),
+  html[data-character] body.exe-desktop-stage .site-shell main .exe-path > p,
+  html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content :is(.world-lead > p,.world-file-copy > p),
+  html[data-character] body.exe-desktop-stage .site-shell #start .scene-caption-copy p,
+  html[data-character] body.exe-desktop-stage .site-shell #npc-detail.npc-dossier :is(.npc-original p,.npc-note p),
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-panel .guide-list li { font-size: 17.5px; }
+  html[data-character="chaerin"] body.exe-desktop-stage.page-world .site-shell #world-content #world-file-copy-3 > p { font-size: 14.5px; }
+  html[data-character] body.exe-desktop-stage .site-shell main .exe-path h1,
+  html[data-character] body.exe-desktop-stage .site-shell #profile-panel .profile-detail-title,
+  html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-file > h3,
+  html[data-character] body.exe-desktop-stage .site-shell #start .scene-caption-copy h3,
+  html[data-character] body.exe-desktop-stage .site-shell #guide #guide-panel .guide-topic-heading,
+  html[data-character] body.exe-desktop-stage .site-shell #playlist #track-title { font-size: 21px; }
+}
+
+/* Readable chrome phrases keep their words and use spacing for separation. */
+html[data-character] body.exe-desktop-stage .site-shell :is(.exe-tray-status,.exe-segmented-text) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+html[data-character] body.exe-desktop-stage .site-shell :is(.exe-tray-status,.exe-segmented-text) > .exe-segment {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the existing switcher hit area wholly in its header and finish the measured type tiers. */
+html[data-character] body.exe-desktop-stage .site-shell > header > nav { min-inline-size: 0; max-inline-size: 100%; }
+html[data-character] body.exe-desktop-stage .site-shell > header > .character-switcher {
+  flex: 0 0 44px;
+  inline-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 44px;
+  inset-inline-end: 0;
+  margin-inline-end: 8px;
+}
+html[data-character] body.exe-desktop-stage .site-shell > header > .character-switcher > summary {
+  box-sizing: border-box;
+  inline-size: 44px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+html[data-character] body.exe-desktop-stage .site-shell #intro #door-open > span:not(.door-arrow) { font-size: 14.5px; }
+html[data-character] body.exe-desktop-stage .site-shell main :is(#profile,#start,#npc,#playlist) > .section-heading > span:not([data-chapter-accent-line]),
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content > :is(.world-dossier,.world-ideas) > .section-heading > span:not([data-chapter-accent-line]) { font-size: 12px; }
+@media (min-width: 1200px) {
+  html[data-character] body.exe-desktop-stage .site-shell #intro #door-open > span:not(.door-arrow) { font-size: 17.5px; }
+  html[data-character] body.exe-desktop-stage .site-shell main:has(:is(#world,#start,#npc,#playlist,#guide)) .exe-path > p { font-size: 17.5px; }
+}
+
+/* Boxed file and guide titles use size, while record metadata follows the approved tiers. */
+html[data-character] body.exe-desktop-stage.page-world .site-shell #world-content .world-file > h3,
+html[data-character] body.exe-desktop-stage.page-guide .site-shell main .exe-path > h1 { font-weight: 500; }
+@media (max-width: 1199px) {
+  html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-toggle .record-phrase { font-size: 12px; }
+}
+@media (min-width: 1200px) {
+  html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-toggle .record-phrase,
+  html[data-character] body.exe-desktop-stage.page-index .site-shell main:has(#profile) .exe-properties .tag-row > span { font-size: 14.5px; }
+}
+
+/* Keep one visible outer portrait frame, without changing the art box geometry. */
+html[data-character] body.exe-desktop-stage.page-npc .site-shell #npc-detail.npc-dossier .npc-photo > .npc-photo-slot { border-color: transparent; }
+html[data-character] body.exe-desktop-stage.page-npc .site-shell #npc-detail.npc-dossier .npc-photo::after { content: none; }
+
+/* Keep the Chaerin profile reader clear of the enclosing frame when it scrolls. */
+@media (min-width: 701px) and (max-width: 1199px) {
+  html[data-character="chaerin"] body.exe-desktop-stage.page-index .site-shell #profile .profile-window { padding-block-end: 12px; }
+}
+
+
+/* Individual buttons retain their distinct OS surfaces in both display modes. */
+html[data-character] body.exe-desktop-stage .site-shell :is(#profile-tabs button:not([aria-selected="true"]),#intro-toggle:not([aria-expanded="true"]),#tw-toggle:not([aria-expanded="true"]),.exe-folder-tabs button:not([aria-selected="true"]),#record-list > .record-toggle:not([aria-expanded="true"])) {
+  outline:1px solid var(--exe-muted); outline-offset:-1px; border-radius:0;
+}
+html[data-character] body.exe-desktop-stage .site-shell :is(#intro-toggle[aria-expanded="true"],#tw-toggle[aria-expanded="true"],.exe-folder-tabs button[aria-selected="true"],#record-list > .record-toggle[aria-expanded="true"]) {
+  outline:1px solid var(--exe-accent); outline-offset:-1px;
+}
+html[data-character] body.exe-desktop-stage .site-shell :is(#npc-directory .npc-directory-choice:not([aria-pressed="true"]),#guide-tabs .guide-nav-items button:not([aria-selected="true"])) {
+  background:var(--exe-title-a); color:var(--exe-ink); border-radius:0;
+}
+html[data-character] body.exe-desktop-stage .site-shell :is(#npc-list,.guide-nav-items) { gap:4px; }
+html[data-character] body.exe-desktop-stage .site-shell #profile #record-list .record-front .record-phrase { font-weight:500; }
+@media (min-width:701px) and (max-width:768px) {
+  html[data-character="igyeol"] body.exe-desktop-stage.page-world .site-shell #world-content .world-file-copy > .world-room-photo { max-width:320px; height:auto; }
+}
+html[data-character="chaerin"] body.exe-desktop-stage.page-music .site-shell #playlist .player .track-volume { margin-inline:auto; justify-self:center; }
+
+html[data-character] body.exe-desktop-stage .site-shell #intro .scene .hero-copy { z-index:2; }
+@media (min-width:431px) {
+  html[data-character="chaerin"][data-mode="honest"] body.exe-desktop-stage .site-shell #intro .scene .hero-copy h1 {
+    color:var(--exe-ink); background:var(--exe-surface); box-decoration-break:clone; -webkit-box-decoration-break:clone;
+    padding-inline:.15em; text-shadow:none; box-shadow:none; border:0; border-radius:0;
+  }
+}
+html[data-character="chaerin"][data-mode="honest"] body.exe-desktop-stage .site-shell #intro .scene .cr-night-note { padding:12px; }
+html[data-character] body.exe-desktop-stage .site-shell .exe-note-stack :is(.exe-surface-note,.exe-secret-note,.exe-tsundere-memo) { font-size:14.5px; font-weight:500; }
+html[data-character] body.exe-desktop-stage .site-shell .exe-scene-pin {
+  display:grid; place-items:center; background:transparent; border:0; box-shadow:none; padding:0; min-height:44px; min-width:44px;
+}
+.exe-pin-marker {
+  display:grid; place-items:center; width:20px; height:20px; border-radius:50%; font-size:12px; font-weight:500;
+  background:var(--exe-accent); color:var(--exe-surface);
+}
+html[data-character="igyeol"] .exe-pin-marker { box-sizing:border-box; width:22px; height:22px; font-size:14.5px; font-weight:500; background:var(--exe-surface); color:var(--exe-ink); border:1px solid var(--exe-ink); }
+.exe-pin-note { padding:12px; }
+.exe-pin-label { display:block; margin-block-end:4px; font-weight:500; }
+
+@media (min-width:768px) {
+  html[data-character="igyeol"] body.exe-desktop-stage .site-shell #intro .scene .hero-copy h1 { position:relative; left:-56.25%; width:fit-content; max-width:105%; margin-inline:0 auto; text-align:left; }
+}
+
+
+html[data-character] body.exe-desktop-stage .site-shell :is(#npc-directory .npc-directory-choice[aria-pressed="true"],#guide-tabs .guide-nav-items button[aria-selected="true"]) {
+  background:var(--exe-title-b); color:var(--exe-ink); box-shadow:none; text-decoration:none; border-radius:0;
+}
+html[data-character] body.exe-desktop-stage .site-shell #npc-directory .npc-directory-choice[aria-pressed="true"] .npc-tree-name {
+  background:transparent; color:inherit; text-decoration:none;
+}
+
+html[data-character] body.exe-desktop-stage .site-shell > header > nav > a:not([aria-current="page"]) { outline:1px solid var(--exe-muted); outline-offset:-1px; border-radius:0; }
+html[data-character] body.exe-desktop-stage .site-shell > header > nav > a[aria-current="page"] { text-decoration:none; }
+html[data-character] body.exe-desktop-stage .site-shell .character-switch-list a:not([aria-current="true"]) { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+html[data-character] .character-switcher[open] > summary .character-switch-mark svg { transform:rotate(180deg); }
+html[data-character] body.exe-desktop-stage .site-shell :is(.npc-directory-toggle,.arrival-note > summary) { min-height:44px; }
+html[data-character] body.exe-desktop-stage .site-shell .npc-directory-toggle::before { content:none; }
+.exe-disclosure-indicator { width:12px; height:12px; flex:none; display:inline-block; margin-inline-end:4px; vertical-align:middle; stroke:currentColor; fill:none; }
+.npc-directory-toggle[aria-expanded="true"] .exe-disclosure-indicator,
+.arrival-note[open] > summary .exe-disclosure-indicator { transform:rotate(90deg); }
+.exe-zoom-anchor { position:relative; }
+.exe-zoom-indicator { display:grid; place-items:center; position:absolute; z-index:2; width:22px; height:22px; pointer-events:none; color:var(--exe-ink); background:var(--exe-surface); }
+.exe-zoom-indicator[hidden] { display:none; }
+.exe-zoom-indicator svg { width:16px; height:16px; display:block; fill:none; stroke:currentColor; stroke-width:1.6; pointer-events:none; }
+html[data-character="igyeol"][data-mode="obsession"] body.exe-desktop-stage .site-shell #npc-directory .npc-directory-choice[aria-pressed="true"] { background:var(--exe-ink); color:var(--exe-surface); }
+html[data-character="chaerin"][data-mode="honest"] body.exe-desktop-stage .site-shell #intro :is(.cr-night-note,.cr-night-note strong,.cr-night-note span) { font-size:14.5px; font-weight:500; }
+html[data-character="chaerin"] body.exe-desktop-stage .site-shell #intro .door-open { font-size:14.5px; }
+html[data-character="chaerin"] body.exe-desktop-stage.page-music .site-shell #playlist .player {
+  grid-template-rows:repeat(8,auto); grid-auto-rows:auto; row-gap:8px; justify-items:stretch; align-items:center;
+}
+html[data-character="chaerin"] body.exe-desktop-stage.page-music .site-shell #playlist .player :is(.cr-cd-deck,.exe-level-meter,.player-controls,.track-volume) { justify-self:center; }
+html[data-character="chaerin"] body.exe-desktop-stage.page-music .site-shell #playlist .player :is(.track-timeline,.track-volume,#track-seek,#track-volume) { min-height:44px; }
+
+html[data-character="igyeol"][data-mode="obsession"] body.exe-desktop-stage .site-shell #npc-directory .npc-directory-choice::before,
+html[data-character="igyeol"][data-mode="obsession"] body.exe-desktop-stage .site-shell #npc-directory .npc-directory-choice::after { border-color:var(--exe-ink); }
+html[data-character="igyeol"] body.exe-desktop-stage .site-shell .arrival-note > summary:not(:has(.exe-disclosure-indicator)),
+html[data-character="igyeol"] body.exe-desktop-stage .site-shell > header > .guide-nody-return { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }

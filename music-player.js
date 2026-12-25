@@ -178,7 +178,7 @@
           if (repeatOne && ready) { widget.seekTo(0); widget.play(); }
           else select(selected + 1, true);
         },
-        error(code) { if (!dead) failure('이 곡은 페이지에서 재생할 수 없습니다. (YouTube ' + code + ')'); },
+        error() { if (!dead) failure('이 곡은 페이지에서 재생할 수 없습니다.'); },
         blocked() { if (dead) return; window.clearTimeout(requestTimer); playbackState(false); setStatus('브라우저가 재생을 보류했습니다. 재생을 다시 눌러 주세요.'); }
       });
     } catch {

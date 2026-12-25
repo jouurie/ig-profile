@@ -250,7 +250,7 @@ if ($("#npc-list")) {
     turn = null;
     for (const animation of page.animations) animation.cancel();
     page.layer.remove();
-    if (commit) showPerson(page.index);
+    if (commit && page.index !== active) showPerson(page.index);
     if (runQueued && queued) {
       const next = queued;
       queued = null;
@@ -259,26 +259,25 @@ if ($("#npc-list")) {
   }
   function settle(page, commit) {
     page.commit = commit;
+    // 새 인물은 바로 아래에 보여 주고, 앞 인물의 종이만 그 위에서 빠르게 빠진다.
+    if (commit) { page.incoming.remove(); page.layer.classList.add('is-leaving'); showPerson(page.index); }
     const end = commit ? page.exit : 0;
     const remaining = Math.abs(end - page.distance);
     if (remaining < .5 || !page.outgoing.animate) {
       finish(page);
       return;
     }
-    const duration = Math.min(405, Math.round(135 + 280 * remaining / page.travelWidth));
-    const timing = {duration, easing: "cubic-bezier(.22,.7,.22,1)", fill: "forwards"};
+    const duration = commit ? 240 : 160;
+    const timing = {duration, easing: "cubic-bezier(.081,.823,.174,1)", fill: "forwards"};
     const slide = (sheet, offset = 0) => sheet.animate(
-      [{transform: shift(page.distance + offset)}, {transform: shift(end + offset)}], timing
+      [{transform: shift(page.distance + offset)}, ...(commit ? [{opacity: 0, offset: .8}] : []), {transform: shift(end + offset), opacity: commit ? 0 : 1}], timing
     );
     page.animations = [slide(page.outgoing)];
-    if (page.insidePaper) page.animations.push(slide(page.incoming, -page.exit));
+    if (page.insidePaper && !commit) page.animations.push(slide(page.incoming, -page.exit));
     Promise.all(page.animations.map(animation => animation.finished)).then(() => finish(page), () => {});
   }
   function requestTurn(index, direction) {
-    if (turn) {
-      queued = {index, direction};
-      return;
-    }
+    if (turn) finish(turn, turn.commit, false);
     if (index === active) return;
     turn = createTurn(index, direction, true);
     draw(turn, 0);
