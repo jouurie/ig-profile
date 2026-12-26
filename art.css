@@ -123,8 +123,8 @@ html body.page-guide .site-shell #guide#guide #status .section-heading, html bod
 html body.page-guide .site-shell #guide#guide #status :is(.section-heading,.status-reference > summary) { padding-inline: 0; }
 html body.page-guide .site-shell #guide#guide #status .status-reference > summary::after { content: none; }
 html body.page-guide .site-shell #guide#guide #status .status-field-table, html body.page-guide .site-shell #guide#guide #status .status-field-table :is(thead,tbody,tr,th,td) { border-inline: 0; background: none; }
-html body.page-guide .site-shell #guide#guide #status .status-field-table tr { border-bottom: 2px dotted var(--ga-line); }
-html body.page-guide .site-shell #guide#guide #status .status-field-table :is(th,td) { border: 0; }
+html body.page-guide .site-shell #guide#guide #status .status-field-table tr { border: 0; }
+html body.page-guide .site-shell #guide#guide #status .status-field-table :is(th,td) { border: 0; border-bottom: 2px dotted var(--ga-line); }
 html body.page-guide .site-shell #guide#guide #status .status-field-table tbody th code { display: inline-block; padding: 3px 14px 3px 22px; background: var(--ga-soft-a); clip-path: polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%); }
 html body.page-guide .site-shell #guide#guide #status .status-field-table tbody tr:nth-child(even) th code { background: var(--ga-soft-b); }
 
@@ -496,3 +496,5 @@ html body.page-world .site-shell :is(#_#_#_,main) .world-file:nth-child(4):not(:
 @media (max-width: 700px) { html body.page-world .site-shell :is(#_#_#_,main) .world-file:first-child .world-room-photo { float: none; width: calc(100% - 8px); max-width: none; margin: 6px auto 18px; } html body.page-world .site-shell :is(#_#_#_,main) .world-file:first-child .world-file-copy > p { padding-inline: 0; margin-bottom: 14px; } }
 /* 고른 장면은 큰 그림으로 보이므로 목록 칸에 같은 그림을 또 넣지 않는다. */
 html body.page-starts .site-shell :is(#_#_#_,main) .scene-picker .scene-choice[aria-pressed="true"]::after { background-image: linear-gradient(90deg,rgba(32,21,47,.92),rgba(32,21,47,.78)); }
+html body.page-guide .site-shell #guide#guide #status .status-value-kind { padding: 2px 9px 3px; border-radius: 7px 7px 7px 2px; background: var(--ga-pa); font-weight: 500; }
+@media (max-width: 700px) { html body.page-guide .site-shell #guide#guide #status .status-field-table tbody :is(th,td:nth-child(2)) { border: 0; } }
