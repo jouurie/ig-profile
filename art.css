@@ -1,7 +1,7 @@
 /* 이결 사이트의 그림과 모양. 글자 크기 단계는 다른 파일이 정하고, 여기서는 칸 대신 그림과 모양으로 항목을 나눈다. */
 /* 제목과 이름의 글자색, 밑줄 무늬 */
 .site-shell {
-  --ti-a: #d63f82; --ti-b: #3f6fcb; --ti-text: var(--ga-ink);
+  --ti-a: #d63f82; --ti-b: #3f6fcb; --ti-text: var(--ga-ink); --ti-sub: color-mix(in srgb,var(--ga-ink) 68%,var(--ga-w));
   --ti-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='12' viewBox='0 0 46 12'%3E%3Cpath d='M0 7h13l3-4 4 8 4-10 4 8 3-2h15' fill='none' stroke='%23f08fb9' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 .site-shell { --ga-ink: #20152f; --ga-a: #bdd5ff; --ga-b: #ffb7d4; --ga-y: #ffe39a; --ga-w: #fff; --ga-soft-a: #e4eeff; --ga-soft-b: #ffe4ef; --ga-line: #8ea6dc; --ga-lo-a: #9dbbf2; --ga-lo-b: #f897bf; --ga-out: #b9a9da; --ga-mid: color-mix(in srgb,var(--ga-line) 70%,var(--ga-ink)); --ga-pa: #d3e1ff; --ga-pb: #ffd3e5; --ga-py: #ffefc4; --ga-pla: #bfd3fb; --ga-plb: #fcbfd7; --ga-pt: #e67aa8; }
@@ -43,7 +43,7 @@ html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-headin
 html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-heading::after { content: none; }
 .ga-shelf { flex: 0 1 330px; min-width: 0; height: 100px; margin-bottom: -2px; }
 .ga-shelf .go { cursor: pointer; }
-.typed text { fill: var(--ti-text); font-size: 24px; font-weight: 500; }
+.typed text { fill: var(--ti-text); font-size: 21px; font-weight: 500; }
 
 /* 엘린·노디 스위치 */
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-platforms { width: fit-content; gap: 0; padding: 4px; border-radius: 99px; background: var(--ga-soft-a); }
@@ -98,7 +98,7 @@ html body.page-guide .site-shell #guide#guide #guide-panel .copy-card .copy-butt
 .is-ok .ga-copy .cp { display: none; } .is-ok .ga-copy .ok { display: block; animation: ga-ink 358ms ease both; }
 html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 24px 28px; border: 0; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-b); width: fit-content; max-width: 100%; }
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-path { border: 0; }
-html body.page-guide .site-shell #guide#guide #guide-panel .settings-path::before { padding: 3px 12px 3px 28px; border: 0; border-radius: 8px 14px 14px 2px; background: var(--ga-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1.5 13V3.5h4.5l1.5 2h7V13z'/%3E%3C/svg%3E") 9px 50%/14px 14px no-repeat; color: var(--ga-w); }
+html body.page-guide .site-shell #guide#guide #guide-panel .settings-path::before { padding: 3px 12px 3px 28px; border: 0; border-radius: 8px 14px 14px 2px; background: var(--ti-b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1.5 13V3.5h4.5l1.5 2h7V13z'/%3E%3C/svg%3E") 9px 50%/14px 14px no-repeat; color: var(--ga-w); }
 
 /* 플레이 팁 */
 html body.page-guide .site-shell #guide#guide #guide-panel .play-tip-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,440px),1fr)); gap: 26px 44px; }

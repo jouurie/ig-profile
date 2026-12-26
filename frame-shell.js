@@ -337,13 +337,15 @@
       navigate(next.href, false, link.classList.contains('brand'));
     });
     addEventListener('popstate', event => navigate(event.state?.igRoute || location.href, true));
-    // PC에서는 메뉴와 본문을 같은 비율로 맞춘다. 1400px부터 1920px까지 0.88배, 그 위로도 1배를 넘지 않는다.
+    // 메뉴와 본문을 같은 비율로 맞춘다. 1440px 화면을 기준으로 1000px은 0.94배, 3840px은 1.3배까지 창 폭을 따라 이어서 변한다.
     // 확대된 상자의 좌표는 브라우저마다 다르게 나와서, 확대하지 않은 표지로 메뉴의 아래 끝을 잰다.
     const foot = document.createElement('div');
     shell.after(foot);
+    const grow = width => width <= 700 ? 1 : .88 * (width < 1440
+      ? 1 - .06 * Math.min(1, (1440 - width) / 440) : 1 + .3 * Math.min(1, (width - 1440) / 2400));
     const size = () => {
       const style = document.documentElement.style;
-      style.setProperty('--big', (innerWidth < 1400 ? 1 : Math.min(1, Math.max(.88, .88 + (innerWidth - 1920) / 4480))).toFixed(4));
+      style.setProperty('--big', grow(innerWidth).toFixed(4));
       style.setProperty('--ig-chrome-height', Math.ceil(foot.getBoundingClientRect().top) + 'px');
     };
     const observer = new ResizeObserver(size);
