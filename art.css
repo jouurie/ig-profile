@@ -1,4 +1,9 @@
 /* 이결 사이트의 그림과 모양. 글자 크기 단계는 다른 파일이 정하고, 여기서는 칸 대신 그림과 모양으로 항목을 나눈다. */
+/* 제목과 이름의 글자색, 밑줄 무늬 */
+.site-shell {
+  --ti-a: #d63f82; --ti-b: #3f6fcb; --ti-text: var(--ga-ink);
+  --ti-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='12' viewBox='0 0 46 12'%3E%3Cpath d='M0 7h13l3-4 4 8 4-10 4 8 3-2h15' fill='none' stroke='%23f08fb9' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
 .site-shell { --ga-ink: #20152f; --ga-a: #bdd5ff; --ga-b: #ffb7d4; --ga-y: #ffe39a; --ga-w: #fff; --ga-soft-a: #e4eeff; --ga-soft-b: #ffe4ef; --ga-line: #8ea6dc; --ga-lo-a: #9dbbf2; --ga-lo-b: #f897bf; --ga-out: #b9a9da; --ga-mid: color-mix(in srgb,var(--ga-line) 70%,var(--ga-ink)); --ga-pa: #d3e1ff; --ga-pb: #ffd3e5; --ga-py: #ffefc4; --ga-pla: #bfd3fb; --ga-plb: #fcbfd7; --ga-pt: #e67aa8; }
 .ga { overflow: visible; }
 .ga :is(path,rect,circle,ellipse) { fill: none; stroke: var(--ga-out); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -38,7 +43,7 @@ html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-headin
 html body.page-guide .site-shell #guide#guide #guide-panel > .guide-topic-heading::after { content: none; }
 .ga-shelf { flex: 0 1 330px; min-width: 0; height: 100px; margin-bottom: -2px; }
 .ga-shelf .go { cursor: pointer; }
-.typed text { fill: var(--ga-ink); font-size: 24px; font-weight: 700; }
+.typed text { fill: var(--ti-text); font-size: 24px; font-weight: 500; }
 
 /* 엘린·노디 스위치 */
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-platforms { width: fit-content; gap: 0; padding: 4px; border-radius: 99px; background: var(--ga-soft-a); }
@@ -91,7 +96,7 @@ html body.page-guide .site-shell #guide#guide #guide-panel .copy-card .copy-butt
 .ga-copy { width: 22px; height: 22px; }
 .ga-copy .cp { fill: var(--ga-w); stroke: var(--ga-mid); } .ga-copy.ga-copy .ok { stroke: var(--ga-ink); } .ga-copy .ok { display: none; stroke-width: 3.500; stroke-dasharray: 1; }
 .is-ok .ga-copy .cp { display: none; } .is-ok .ga-copy .ok { display: block; animation: ga-ink 358ms ease both; }
-html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 16px 26px; border: 0; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-b); width: fit-content; max-width: 100%; }
+html body.page-guide .site-shell #guide#guide #guide-panel .guide-instructions { padding: 24px 28px; border: 0; border-radius: 26px 26px 26px 4px; background: var(--ga-soft-b); width: fit-content; max-width: 100%; }
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-path { border: 0; }
 html body.page-guide .site-shell #guide#guide #guide-panel .settings-path::before { padding: 3px 12px 3px 28px; border: 0; border-radius: 8px 14px 14px 2px; background: var(--ga-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M1.5 13V3.5h4.5l1.5 2h7V13z'/%3E%3C/svg%3E") 9px 50%/14px 14px no-repeat; color: var(--ga-w); }
 
@@ -199,7 +204,7 @@ html body.page-npc .site-shell :is(#_#_,main) .npc-traits { border: 0; gap: 10px
 html body.page-npc .site-shell :is(#_#_,main) .npc-trait { padding-inline: 20px 12px; border: 0; border-radius: 0; background: var(--ga-a); clip-path: polygon(11px 0,100% 0,100% 100%,11px 100%,0 50%); }
 html body.page-npc .site-shell :is(#_#_,main) .npc-trait:nth-child(2) { background: var(--ga-soft-b); }
 html body.page-npc .site-shell :is(#_#_,main) .npc-notes { gap: 24px; margin-top: 14px; }
-html body.page-npc .site-shell :is(#_#_,main) .npc-note, html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { padding: 16px 24px 20px; background: var(--ga-soft-a); border-radius: 28px 28px 28px 4px; box-shadow: none; }
+html body.page-npc .site-shell :is(#_#_,main) .npc-note, html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { padding: 22px 24px 24px; background: var(--ga-soft-a); border-radius: 28px 28px 28px 4px; box-shadow: none; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note:nth-child(2) { background: var(--ga-soft-b); border-radius: 28px 28px 4px 28px; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note-label { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; padding: 2px 16px 2px 8px; border-radius: 99px; background: var(--ga-w); box-shadow: none; color: var(--ga-ink); font-weight: 700; }
 html body.page-npc .site-shell :is(#_#_,main) .npc-note-label .ga-note * { stroke: var(--ga-out); }
@@ -283,9 +288,23 @@ html body.page-starts .site-shell :is(#_#_,main) .scene-choice { padding-inline-
 html body.page-index .site-shell :is(#_#_,main) .record-toggle { padding-inline-start: 16px; }
 html body.page-world .site-shell :is(#_#_,main) .world-ideas tr > th > .live-cue { box-sizing: content-box; padding: 9px; border-radius: 50%; background: color-mix(in srgb,var(--ga-a) 62%,var(--ga-w)); }
 html body.page-world .site-shell :is(#_#_,main) .world-ideas tr:nth-child(3n+1) > th > .live-cue { background: color-mix(in srgb,var(--ga-b) 50%,var(--ga-w)); }
+/* 이야기 소재: 이름이 크고, 설명은 그 아래에서 시작한다. */
+html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cues { gap: 48px; }
+html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cue-table tbody { display: grid; gap: 34px; }
+html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cue-table tr { display: grid; grid-template-columns: 58px minmax(0,1fr); gap: 2px 20px; align-content: start; }
+html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cue-table th { display: contents; font-size: 23px; font-weight: 800; line-height: 1.4; text-align: start; }
+html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cue-table th > .live-cue { grid-row: 1 / span 2; margin: 2px 0 0; }
+html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cue-table td { grid-column: 2; padding: 0; }
+@media (max-width: 700px) {
+  html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cues { gap: 26px; }
+  html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cue-table tbody { gap: 26px; }
+  html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cue-table tr { gap: 0 14px; }
+  html body.page-world .site-shell :is(#_#_,main) .world-ideas .world-cue-table th { font-size: 21px; }
+}
 @media (max-width: 700px) { html body.page-world .site-shell :is(#_#_,main) .world-file:nth-child(4) { margin-top: 0; } }
 html body.page-world .site-shell :is(#_#_#_,main) .world-file > h3::before { color: var(--ga-ink); }
-html body.page-starts .site-shell :is(#_#_,main) .scene-caption { position: relative; z-index: 1; }
+html body.page-starts .site-shell :is(#_#_,main) .scene-caption { position: relative; z-index: 1; padding: 24px 26px 26px; }
+@media (max-width: 700px) { html body.page-starts .site-shell :is(#_#_,main) .scene-caption { padding: 18px; } }
 @media (max-width: 1023px) { html body.page-starts .site-shell :is(#_#_,main) .read-scene { right: 12px; } }
 @media (max-width: 700px) { html body.page-index .site-shell :is(#_#_,main) #profile-panel { padding-inline: 12px; } }
 
@@ -449,7 +468,7 @@ html body.page-music .site-shell :is(#_#_#_,main) #track-list li:is(:nth-child(4
 html body.page-music .site-shell :is(#_#_#_,main) #track-list .track-button::before { display: grid; place-items: center; align-self: center; width: 40px; min-width: 40px; height: 40px; border-radius: 50%; background: var(--ga-w); color: var(--ga-ink); font-weight: 700; }
 html body.page-music .site-shell :is(#_#_#_,main) #track-list .track-button > span { grid-template-columns: minmax(0,1fr); align-content: center; gap: 0; padding: 8px 20px 8px 16px; border-radius: 4px 24px 24px 4px; background: var(--ga-w); }
 html body.page-music .site-shell :is(#_#_#_,main) #track-list .live-wave { right: 34px; }
-html body.page-music .site-shell :is(#_#_#_,main) #track-list .track-button b { overflow-wrap: normal; font-weight: 700; }
+html body.page-music .site-shell :is(#_#_#_,main) #track-list .track-button b { overflow-wrap: normal; font-weight: 500; }
 html body.page-music .site-shell :is(#_#_#_,main) #track-list li .track-button[aria-pressed="true"] { background-color: var(--ga-lo-b); }
 @media (min-width: 1000px) {
   html body.page-music .site-shell :is(#_#_#_,main) #track-list { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(6,auto); grid-auto-flow: column; }

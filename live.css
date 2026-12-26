@@ -123,8 +123,7 @@ html .page-world .site-shell #world-content .world-file:nth-child(4) { border-ra
 @media (hover: hover) and (pointer: fine) { .world-file:hover .live-file { animation: lv-wiggle 618ms ease; } }
 
 html .page-world .site-shell #world-content .world-cue-table { border: 0; background: none; }
-html .page-world .site-shell #world-content .world-cue-table :is(th,td) { border: 0; border-bottom: 1px dashed var(--pink); background: none; }
-html .page-world .site-shell #world-content .world-cue-table th { text-align: center; vertical-align: middle; }
+html .page-world .site-shell #world-content .world-cue-table :is(th,td) { border: 0; background: none; }
 .world-cue-table .live-cue { margin-inline: auto; }
 
 /* 등장 */
