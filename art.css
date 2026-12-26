@@ -497,4 +497,8 @@ html body.page-world .site-shell :is(#_#_#_,main) .world-file:nth-child(4):not(:
 /* 고른 장면은 큰 그림으로 보이므로 목록 칸에 같은 그림을 또 넣지 않는다. */
 html body.page-starts .site-shell :is(#_#_#_,main) .scene-picker .scene-choice[aria-pressed="true"]::after { background-image: linear-gradient(90deg,rgba(32,21,47,.92),rgba(32,21,47,.78)); }
 html body.page-guide .site-shell #guide#guide #status .status-value-kind { padding: 2px 9px 3px; border-radius: 7px 7px 7px 2px; background: var(--ga-pa); font-weight: 500; }
-@media (max-width: 700px) { html body.page-guide .site-shell #guide#guide #status .status-field-table tbody :is(th,td:nth-child(2)) { border: 0; } }
+/* 휴대폰: 긴 이름이 설명을 덮지 않게 이름 칸을 넓히고, 점선은 줄 전체에 한 번만 긋는다 */
+@media (max-width: 700px) {
+  html body.page-guide .site-shell #guide#guide #status .status-field-table tbody tr { grid-template-columns: minmax(0,42%) minmax(0,1fr); gap: 3px 10px; padding: 9px 0 10px; border-bottom: 2px dotted var(--ga-line); }
+  html body.page-guide .site-shell #guide#guide #status .status-field-table tbody :is(th,td) { border: 0; }
+}
