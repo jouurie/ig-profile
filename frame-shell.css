@@ -183,15 +183,16 @@ html.ig-frame-content .opening-detail{padding-top:16px}
 
 /* A fluid desktop type scale for the host and the inner route. Scope each
    role to the desktop viewport so that embedded and mobile text keeps its
-   original stylesheet. Isolde's 18.5px reading size is the upper measure. */
+   original stylesheet. Isolde's 18.5px reading size is the upper measure.
+   창 폭에 따른 크기 변화는 --big 하나가 맡으므로 여기서는 고정값만 둔다. */
 @media (min-width: 1200px) {
   :root {
-    --ig-wide-title: clamp(2.625rem, calc(1.765rem + 1.15vw), 3.125rem);
-    --ig-wide-section: clamp(1.5rem, calc(.875rem + .84vw), 1.875rem);
-    --ig-wide-subtitle: clamp(1.18rem, calc(.66rem + .7vw), 1.5rem);
-    --ig-wide-body: clamp(1rem, calc(.74rem + .35vw), 1.15625rem);
-    --ig-wide-control: clamp(.9375rem, calc(.625rem + .42vw), 1.125rem);
-    --ig-wide-note: clamp(.8125rem, calc(.605rem + .28vw), .9375rem);
+    --ig-wide-title: 47px;
+    --ig-wide-section: 27.5px;
+    --ig-wide-subtitle: 22px;
+    --ig-wide-body: 17.5px;
+    --ig-wide-control: 17px;
+    --ig-wide-note: 14.5px;
   }
 
   .site-shell > header .brand { font-size: var(--ig-wide-subtitle); }
