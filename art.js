@@ -210,8 +210,24 @@
   }
   function faces() {
     document.querySelectorAll('.page-npc .npc-note-label').forEach((l, i) => { if (!l.querySelector('svg')) l.prepend(icon(i % 2 ? 'heart' : 'bolt', 'ga-note')); });
+    const shots = [...document.querySelectorAll('.page-npc #npc-detail .npc-preview')];
+    document.querySelectorAll('.page-npc .npc-directory-choice').forEach(b => {
+      if (b.querySelector('.ga-face')) return;
+      const name = b.textContent.trim(), card = shots.find(s => s.querySelector('.npc-name')?.textContent.trim() === name), img = card?.querySelector('img');
+      if (!img) return;
+      const face = document.createElement('span'); face.className = 'ga-face'; face.setAttribute('aria-hidden', 'true'); face.style.backgroundImage = `url("${img.currentSrc || img.src}")`; b.prepend(face);
+    });
   }
-  shades(); masthead(); room(); faces(); worldTabs();
+  /* 문틀에 잰 키. 눈금은 0에서 210cm까지다. */
+  function height() {
+    const facts = document.querySelector('#profile-panel .profile-detail--0 .profile-facts'); if (!facts || facts.querySelector('.ga-height')) return;
+    const cm = [...facts.querySelectorAll('dd')].map(d => /^(\d{3})\s*cm/.exec(d.textContent.trim())).find(Boolean); if (!cm) return;
+    const y = v => 288 - v * 1.250, at = y(+cm[1]);
+    const ticks = Array.from({ length: 20 }, (_, i) => `M196 ${y(i * 10 + 10)}h${i % 5 === 4 ? -18 : -9}`).join('');
+    facts.append(draw('0 0 218 300', `<path class="far" d="M0 288h218v6H0z"/><rect class="b" x="34" y="18" width="126" height="270" rx="3"/><rect class="w" x="45" y="29" width="104" height="259" rx="2"/><rect class="a" x="56" y="44" width="82" height="92" rx="2"/><rect class="a" x="56" y="154" width="82" height="116" rx="2"/><circle class="y" cx="140" cy="146" r="5"/><rect class="y" x="172" y="18" width="24" height="270" rx="2"/><path class="fine" d="${ticks}"/><path class="mark-line" pathLength="1" d="M196 ${at}H14"/><g transform="translate(14 ${at})"><path class="k mark-pin" d="M0 9C-10 2-12-4-8-8-5-11-1-10 0-6 1-10 5-11 8-8 12-4 10 2 0 9Z"/></g>`, 'ga-height'));
+  }
+  const file = document.querySelector('.page-index #profile-panel'); if (file) { new MutationObserver(height).observe(file, { childList: true, subtree: true }); }
+  shades(); masthead(); room(); faces(); height(); worldTabs();
   const people = document.querySelector('.page-npc #npc-detail'); if (people) new MutationObserver(faces).observe(people, { childList: true });
   if (!panel || !menu) return;
 
