@@ -62,7 +62,7 @@ html,body{cursor:var(--cur) 2 2,auto}
     gap:2px;
   }
   .ig-frame-shell .site-shell>header>nav[aria-label="페이지 메뉴"]>a{padding-inline:3px}
-  .ig-frame-shell .site-shell>header>.ig-menu-arrow{position:absolute;top:var(--ig-menu-top);display:grid;place-items:center;width:40px;min-width:40px;height:var(--ig-menu-height);min-height:40px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--blue);box-shadow:none;font-size:0;line-height:1;transition:color 119ms ease;-webkit-tap-highlight-color:transparent}
+  .ig-frame-shell .site-shell>header>.ig-menu-arrow{position:absolute;top:var(--ig-menu-top);display:grid;place-items:center;width:40px;min-width:40px;height:var(--ig-menu-height);min-height:40px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);box-shadow:none;font-size:0;line-height:1;transition:color 119ms ease;-webkit-tap-highlight-color:transparent}
   .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-left{inset-inline-start:0;justify-items:start;padding-inline-start:2px}
   .ig-frame-shell .site-shell>header>.ig-menu-arrow.is-right{inset-inline-end:0;justify-items:end;padding-inline-end:2px}
   .ig-frame-shell .site-shell>header>.ig-menu-arrow::before{content:"";display:block;width:7px;height:7px;border-top:1px solid;border-right:1px solid;transform:rotate(-135.03deg)}
@@ -71,6 +71,23 @@ html,body{cursor:var(--cur) 2 2,auto}
   .ig-frame-shell .site-shell>header>.ig-menu-arrow:not(:disabled):active{color:var(--pink)}
 }
 @media(max-width:700px) and (hover:hover) and (pointer:fine){.ig-frame-shell .site-shell>header>.ig-menu-arrow:not(:disabled):hover{color:var(--pink)}}
+
+/* 휴대폰: 본문을 내리면 로고 줄은 함께 올라가고 메뉴 한 줄만 남는다. 거리는 frame-shell.js가 잰다. */
+.ig-to-top{display:none}
+@media(max-width:700px){
+  .ig-frame-content .site-shell{padding-top:var(--chrome-extra,0px)}
+  .ig-frame-content .site-shell>footer{margin-bottom:52px}
+  .ig-frame-shell .site-shell>:not(header,main,footer,.ig-delight-ribbon){position:relative;z-index:90}
+  .ig-frame-shell .site-shell[data-lifted]>header{translate:0 calc(-1*var(--lift,0px))}
+  .ig-frame-shell .site-shell[data-lifted]>header>:is(.brand,.character-switcher){opacity:var(--lift-fade,1)}
+  .ig-frame-shell .site-shell[data-lifted]>:not(header,main,footer,.ig-delight-ribbon){translate:0 calc(-1*var(--lift-rest,0px));opacity:var(--lift-fade,1)}
+  /* 메뉴 화살표와 같은 꺾은 선, 인물 바꾸기 단추와 같은 칸 */
+  .ig-to-top{position:fixed;z-index:105;inset:auto 18px calc(18px + env(safe-area-inset-bottom,0px)) auto;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--blue);border-radius:3px;background:var(--bluepaper);color:var(--ink);box-shadow:none;opacity:0;visibility:hidden;transition:opacity 160ms ease,visibility 0s 160ms;-webkit-tap-highlight-color:transparent}
+  .ig-to-top.is-shown{opacity:1;visibility:visible;transition:opacity 120ms ease}
+  .ig-to-top::before{content:"";display:block;width:9px;height:9px;margin-top:5px;border-top:1.5px solid;border-left:1.5px solid;transform:rotate(45deg)}
+  .ig-to-top:active{background:var(--blue)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.ig-to-top{transition:none}}
 
 /* One titleless, viewport-contained image enlargement surface. */
 .ig-image-viewer{padding-top:60px;overflow:hidden}
