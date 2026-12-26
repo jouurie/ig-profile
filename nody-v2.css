@@ -3870,3 +3870,5 @@ div:where(.nd-html) div:where(.nd-body) .site-shell .page-index #profile#profile
 .site-shell .page-npc .npc-note:not(#_#_#_#_) { padding: 24px 28px 26px; }
 .site-shell .page-index .record-toggle > summary:not(#_#_#_) { padding-bottom: 20px; }
 @media (max-width: 700px) { .site-shell .page-npc .npc-note:not(#_#_#_#_) { padding: 18px 20px 20px; } }
+/* 고른 장면은 큰 그림으로 보이므로 목록 칸에 같은 그림을 또 넣지 않는다. 그림이 인라인으로 적혀 있어 !important가 필요하다. */
+.site-shell .scene-picker details[open] > summary.scene-choice { background-image: linear-gradient(90deg,var(--wash),color-mix(in srgb,var(--wash) 86%,var(--ga-w))) !important; }
