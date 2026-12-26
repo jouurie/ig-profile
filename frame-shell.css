@@ -2,7 +2,7 @@
 html.ig-frame-shell,html.ig-frame-shell body{height:100%;overflow:hidden;scrollbar-gutter:auto}
 .ig-frame-shell body{padding-right:var(--ig-content-gutter,0px)}
 .ig-frame-shell .site-shell>main,.ig-frame-shell .site-shell>footer{display:none}
-/* --big: 큰 모니터에서 키우는 비율. 본문 틀은 그만큼 작게 짠 뒤 통째로 키워 화면을 채운다. */
+/* --big: PC 화면 배율(frame-shell.js가 정함, 1920까지 0.88). 본문 틀은 그 비율만큼 거꾸로 짠 뒤 통째로 맞춰 화면을 채운다. */
 .ig-route-frame{--fit:calc(100% / var(--big,1));position:fixed;top:var(--ig-chrome-height,80px);left:calc((100% - var(--fit)) / 2);display:block;width:var(--fit);height:calc((100dvh - var(--ig-chrome-height,80px)) / var(--big,1));scale:var(--big,1);border:0;background:transparent}
 .ig-route-frame[hidden]{display:none}
 .ig-frame-shell .site-shell{zoom:var(--big,1)}

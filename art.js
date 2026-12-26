@@ -220,7 +220,7 @@
   }
   /* 문틀에 잰 키. 눈금은 0에서 210cm까지다. */
   function height() {
-    const facts = document.querySelector('#profile-panel .profile-detail--0 .profile-facts'); if (!facts || facts.querySelector('.ga-height')) return;
+    const facts = document.querySelector('#profile-panel .pf-body'); if (!facts || facts.querySelector('.ga-height')) return;
     const cm = [...facts.querySelectorAll('dd')].map(d => /^(\d{3})\s*cm/.exec(d.textContent.trim())).find(Boolean); if (!cm) return;
     const y = v => 288 - v * 1.250, at = y(+cm[1]);
     const ticks = Array.from({ length: 20 }, (_, i) => `M196 ${y(i * 10 + 10)}h${i % 5 === 4 ? -18 : -9}`).join('');

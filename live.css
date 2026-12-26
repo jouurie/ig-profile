@@ -126,10 +126,6 @@ html .page-world .site-shell #world-content .world-cue-table { border: 0; backgr
 html .page-world .site-shell #world-content .world-cue-table :is(th,td) { border: 0; border-bottom: 1px dashed var(--pink); background: none; }
 html .page-world .site-shell #world-content .world-cue-table th { text-align: center; vertical-align: middle; }
 .world-cue-table .live-cue { margin-inline: auto; }
-html .page-guide .site-shell #guide-panel .command-guide-grid { gap: var(--guide-group-gap) 40px; }
-html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card { padding: 0; border: 0; box-shadow: none; background: none; }
-html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card > h3 { width: fit-content; padding: 0 6px 1px 0; border: 0; background: linear-gradient(var(--pink),var(--pink)) 0 92%/100% 34% no-repeat; animation: lv-marker-low 559ms cubic-bezier(.403,0,.203,1) both; }
-@media (min-width: 1200px) { html .page-guide .site-shell #guide-panel .command-guide-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } html .page-guide .site-shell #guide-panel .command-guide-grid > .guide-card { grid-column: auto; grid-template-columns: 6.3em minmax(0,1fr); align-content: start; } }
 
 /* 등장 */
 .site-shell main > .page-masthead h1 { background-repeat: no-repeat; animation: lv-marker 699ms cubic-bezier(.403,0,.203,1) both; }
