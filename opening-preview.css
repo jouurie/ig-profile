@@ -1,0 +1,88 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* Keep the basic list usable if the photo selector cannot mount. */
+.ig-opening-card { font: inherit; color: inherit; cursor: default; }
+.page-starts .ig-opening-card[data-ig-opening-selected="true"] { outline: 3px solid var(--pink); outline-offset: -4px; }
+.page-starts .ig-opening-card[data-ig-opening-selected="true"]::before { filter: brightness(1.1) saturate(1.06); }
+.ig-opening-preview { box-sizing: border-box; width: min(910px, calc(100% - 30px)); max-height: calc(100dvh - 32px); margin: auto; --opening-inset: clamp(20px, 4vw, 36px); padding: 0; border: 1px solid #344365; border-radius: 10px; background: #fffefd; color: #1b233c; box-shadow: 2px 3px #344365; font: inherit; overflow: hidden; scrollbar-color: var(--pink) var(--bluepaper); }
+.ig-opening-preview::backdrop { background: rgba(21,33,55,.67); }
+.ig-opening-preview[open] { display: flex; flex-direction: column; }
+.ig-opening-preview-head { display: flex; flex: none; align-items: center; gap: 8px; margin: 0; padding: 7px 9px 7px var(--opening-inset); border-bottom: 1px solid #344365; background: linear-gradient(105deg,#d7eaff,#e5efff 47%,#ffe5ee); }
+.ig-opening-preview-content { min-height: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ig-opening-preview-head h2 { flex: 1; margin: 0; font-size: 22px; font-weight: 800; line-height: 1.5; }
+.ig-opening-preview-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.ig-opening-preview-close { border: 1px solid #344365; border-radius: 6px; flex: none; width: 44px; height: 44px; padding: 0; background: var(--opening-close-fill, var(--pinkpaper)); font: inherit; font-size: 22px; line-height: 1; }
+@media (hover:hover) and (pointer:fine){.ig-opening-preview-close:hover { --opening-close-fill: var(--pink); color: var(--ink); }}
+@media (hover:none),(pointer:coarse),(pointer:none){.ig-opening-preview-close:active { --opening-close-fill: var(--pink); color: var(--ink); }}
+.ig-opening-preview-prose { position: relative; display: flow-root; box-sizing: border-box; margin-inline: auto; padding: var(--opening-inset); max-width: 46em; white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all; font-size: clamp(15px, 1.3vw, 18px); line-height: 1.9; }
+.ig-opening-user { padding: 0 .12em; background: #ffdfeb; color: inherit; font-weight: inherit; border-radius: 2px; text-decoration: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+@media(hover:hover)  and (pointer:fine){ .ig-opening-card:hover { background-color: var(--pinkpaper); color: var(--ink); } .ig-opening-card:nth-child(even):hover { background-color: var(--bluepaper); } }@media (hover:none),(pointer:coarse),(pointer:none){.ig-opening-card:active { background-color: var(--pinkpaper); color: var(--ink); }.ig-opening-card:nth-child(even):active { background-color: var(--bluepaper); }}
+@media(max-width:700px) {
+  .ig-opening-preview { --opening-inset: 16px; }
+  .ig-opening-preview-head { padding: 5px 2px 5px var(--opening-inset); }
+  .ig-opening-preview-head h2 { font-size: 18px; }
+  .ig-opening-preview-close { position: relative; isolation: isolate; border-color: transparent; background: transparent; font-size: 18px; }
+  .ig-opening-preview-close::before { content: ""; position: absolute; inset: 5px; z-index: -1; border: 1px solid var(--edge); border-radius: inherit; background: var(--opening-close-fill, var(--pinkpaper)); }
+  .ig-opening-preview-close:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+  .ig-opening-preview-prose { font-size: 15px; line-height: 1.8; }
+}
+@media(max-width:600px) {
+  .ig-opening-preview { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+}
+@media(max-width:375px) {
+  /* Only the free opening has its picture beside the dialog title. */
+  .ig-opening-preview:has(.ig-opening-preview-head > .ig-opening-reader-plate) {
+    width: calc(100% - 12px);
+    max-width: none;
+    & .ig-opening-preview-prose { padding: 4px; }
+  }
+}
+
+.ig-opening-component { clear:both; display:block; width:100%; min-height:160px; height:640px; border:0; margin:12px 0; }
+
+.page-starts .ig-opening-card > .ig-opening-preview-button{position:absolute;top:12px;right:12px;z-index:3;width:auto;min-height:21px;margin:0;padding:2px 6px;border:1px solid var(--pink);border-radius:1px;background:var(--pinkpaper);color:var(--ink);font:inherit;font-size:10px;font-weight:500;line-height:15px;cursor:pointer;box-shadow:none}
+.page-starts .ig-opening-card > .ig-opening-preview-button:is(:focus-visible){background:var(--pink);border-color:var(--pink);color:var(--ink)}@media (hover:hover) and (pointer:fine){.page-starts .ig-opening-card > .ig-opening-preview-button:is(:hover){background:var(--pink);border-color:var(--pink);color:var(--ink)}}@media (hover:none),(pointer:coarse),(pointer:none){.page-starts .ig-opening-card > .ig-opening-preview-button:is(:active){background:var(--pink);border-color:var(--pink);color:var(--ink)}}
+
+@media(max-width:700px){.page-starts .ig-opening-card > .ig-opening-preview-button{top:10px;right:10px}}
+
+/* Give image-led scene cards an evenly inset title, divider, and description. */
+.page-starts #opening-list > .opening-card { --scene-line: var(--blue); --scene-inset: 12px; gap: 0; }
+.page-starts #opening-list > .opening-card:is(:nth-child(4n+2), :nth-child(4n+3)):not(:last-child) { --scene-line: var(--pink); }
+.page-starts #opening-list > .opening-card:not(:last-child) { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; align-content: start; height: auto; padding: 0 var(--scene-inset) var(--scene-inset); }
+.page-starts #opening-list > .opening-card:not(:last-child)::before { position: relative; inset: auto; width: calc(100% + 2 * var(--scene-inset)); margin-inline: calc(-1 * var(--scene-inset)); }
+.page-starts #opening-list > .opening-card:not(:last-child) > small { position: absolute; top: var(--scene-inset); left: var(--scene-inset); margin: 0; }
+.page-starts #opening-list > .opening-card:not(:last-child) > b { margin-top: var(--scene-inset); }
+.page-starts #opening-list > .opening-card > :is(b, .hint) { min-width: 0; word-break: keep-all; }
+.page-starts #opening-list > .opening-card > .hint { box-sizing: border-box; width: 100%; margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--scene-line); }
+@media (max-width: 700px) { .page-starts #opening-list > .opening-card { --scene-inset: 10px; } }
+@media (max-width: 375px) {
+  .page-starts #opening-list > .opening-card:not(:last-child) > .hint { min-height: calc(3.2em + 6px); }
+  .page-starts #opening-list > .opening-card:not(:last-child) > small { left: 4px; padding-inline: 4px; }
+  .page-starts #opening-list > .opening-card:not(:last-child) > .ig-opening-preview-button { right: 4px; }
+}
+
+.page-starts #opening-list > .ig-opening-card:nth-child(n)::before {
+  background-image: var(--opening-image);
+  background-position: center;
+  background-size: cover;
+}
+/* Article art shares the opening lines of the story, at its native ratio. */
+.ig-opening-preview .ig-opening-reader-plate {
+  float: right;
+  object-fit: contain;
+  width: min(35%, 16rem, 33dvh);
+  height: auto;
+  margin: .15em 0 .65em clamp(10px, 2vw, 22px);
+  border: 5px solid #fff; box-shadow: 0 0 0 1px #adc2e7, 2px 3px #c5dafa; rotate: 1.5deg;
+}
+.ig-opening-preview-prose:has(> .ig-opening-reader-plate)::before {
+  content: ""; position: absolute; z-index: 1; pointer-events: none; top: calc(var(--opening-inset) - 5px); right: calc(var(--opening-inset) + min(10%, 82px, 10dvh));
+  width: min(11%, 78px); height: clamp(12px, 1.35vw, 19px);
+  rotate: -5deg; background: repeating-linear-gradient(130deg,#ffbad2dc 0 5px,#ffe5eef0 5px 9px);
+}
+.ig-opening-preview-head .ig-opening-reader-plate {
+  float: none;
+  width: auto;
+  height: clamp(30px, 5dvh, 42px);
+  margin: 0 .3em 0 0;
+}

@@ -1,0 +1,193 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* 조사는 기존 앞뒷면과 원본 사진의 가로세로 비율을 쓴다. */
+.world-room-investigate {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  perspective: 850px;
+  cursor: pointer;
+}
+.world-room-investigate:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.world-room-flip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 478ms cubic-bezier(.222,.751,.251,1);
+}
+.world-room-investigate[aria-pressed="true"] .world-room-flip { transform: rotateY(180deg); }
+.world-room-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.world-room-face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.world-room-front img { object-fit: contain; }
+.world-room-back { transform: rotateY(180deg); }
+.world-room-question {
+  position: absolute;
+  left: 19%;
+  top: 64%;
+  width: clamp(24px, 4vw, 32px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.world-room-question circle {
+  fill: var(--ink);
+  stroke: var(--pink);
+  stroke-width: 1.8;
+  animation: world-room-question-pulse 1700ms ease-in-out infinite;
+}
+.world-room-question path { fill: none; stroke: var(--white); stroke-width: 2.4; stroke-linecap: round; }
+.world-room-investigate[aria-pressed="true"] .world-room-question circle { animation-play-state: paused; }
+@keyframes world-room-question-pulse { 50% { opacity: .502; } }
+.world-room-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 10px 5px 5px;
+  background: linear-gradient(transparent, var(--ink));
+  color: var(--white);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.world-room-back-arrow {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  color: var(--white);
+  font-size: 16px;
+  line-height:1;
+}
+/* 강변의 엽서와 방 안에서 찾은 사진 */
+.ig-frame-content body.page-world .site-shell #world #world-content {
+  --pad:clamp(22px,2.3vw,36px);
+  margin:0;min-width:0;font-size:var(--text);line-height:1.72;color:var(--ink);
+  & .is-away.is-away {display:none}
+  & .ga-tabs {display:flex;gap:7px;align-items:end;padding-inline:20px;position:relative;z-index:1}
+  & .ga-tabs button {min-height:49px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--edge);border-bottom:0;border-radius:10px 10px 0 0;background:#deecff;box-shadow:inset 0 -4px #bbd5fc;
+    font-size:var(--text);font-weight:700;color:var(--edge);padding:9px clamp(18px,2.1vw,34px);white-space:nowrap}
+  & .ga-tabs button[aria-selected=true] {background:var(--blush);color:var(--ink);box-shadow:inset 0 -4px #ee8fae}
+  & .ga-tabs button:hover {background:var(--rose)}
+  & .ga-tabs::after {content:"";height:21px;width:110px;background:var(--barcode);opacity:.72;margin:0 4px 13px auto}
+  & .world-dossier, & .world-ideas {
+    margin:0;position:relative;border:1px solid var(--edge);box-shadow:var(--depth);border-radius:10px;
+    background:linear-gradient(135deg,#e3eeff,#f5f8ff 53%,#ffe6f0);padding:var(--pad);isolation:isolate
+  }
+  & .world-dossier:not(.is-away) {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:center;gap:0 var(--pad)}
+  & .section-heading {grid-column:1/-1;gap:14px;margin:0 0 21px;background:none;border:0;padding:0;min-height:0}
+  & .section-heading h2 {font:bold clamp(17px,1.4vw,21px)/1.35 Consolas,monospace;letter-spacing:.05em}
+  & .section-heading::after {height:10px;opacity:.87}
+  & .world-stage {position:relative;display:block;min-width:0;margin:0;isolation:isolate}
+  & .world-stage::before,& .world-room-photo::before,& .world-file:nth-child(2)::after {
+    position:absolute;content:"";z-index:2;pointer-events:none;top:-5px;left:6%;rotate:-10deg;width:clamp(60px,8vw,132px);height:clamp(21px,2vw,33px);
+    background:var(--tape);clip-path:var(--cut)
+  }
+  & .world-panorama {margin:0;border:10px solid var(--paper);border-radius:3px;aspect-ratio:2.73;width:100%;height:auto;min-height:0;
+    box-shadow:0 0 0 1px #9db5d7,2px 4px 0 #a4bfe3,4px 9px 14px #35537817;overflow:hidden}
+  & .world-panorama img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;border-radius:0}
+  & .world-intro {align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:24px;position:relative;
+    margin:3px 0;padding:26px 7% 26px 10%;background:var(--ruling),var(--paper);border:1px solid var(--rule);box-shadow:2px 3px var(--rule);rotate:1deg}
+  & .world-intro::before {position:absolute;content:"";inset:0 auto 0 4%;width:1px;background:#ffc0d7}
+  & .world-intro::after {content:"";width:40%;align-self:flex-end;height:22px;background:var(--beat) center/100% 100% no-repeat}
+  & .world-lead {padding:0;margin:0;background:none;border:0}
+  & :is(.world-lead,.world-file-copy,.world-cue-copy) p {padding:0;background:none;border:0;font-size:var(--text);color:var(--ink);line-height:1.78;margin:0;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+  & .world-file-list {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);filter:none;min-width:0}
+  & .world-file {position:relative;min-width:0;align-self:start}
+  & .world-file h3 {display:flex;align-items:center;gap:13px;padding:0;border:0;background:none;margin:0 0 12px;color:var(--ink);font-size:var(--head);line-height:1.5;font-weight:800;letter-spacing:-.02em}
+  & .world-file h3::before {content:attr(data-number);display:grid;place-content:center;width:37px;height:33px;flex:none;border:1px solid var(--edge);border-radius:5px;font:var(--code);background:var(--blush);box-shadow:1px 2px var(--edge)}
+  & .world-file:nth-child(even) h3::before {background:var(--sky)}
+  & .world-file h3::after {content:"";flex:1;border-bottom:1px dashed #97aecf}
+  & .world-file-list:has(.world-file:first-child:not(.is-away)) {
+    grid-template-columns:41% minmax(0,1fr);grid-template-rows:auto auto;gap:22px var(--pad);
+    margin-top:var(--pad);padding-top:var(--pad);border-top:1px dashed #8ea7c8;align-items:center
+  }
+  & .world-file:first-child:not(.is-away),& .world-file:first-child .world-file-copy {display:contents}
+  & .world-file:first-child h3 {grid-area:1/2;align-self:start}
+  & .world-file:first-child .world-file-copy>p {grid-area:1/2;padding-top:53px;align-self:start}
+  & .world-room-photo {grid-area:1/1/3/2;display:block;width:96%;position:relative;margin:0 auto;
+    rotate:-1.5deg;box-shadow:0 0 0 1px var(--rule),2px 4px #a7bdd9,4px 7px 10px #3755811c;
+    padding:11px 11px 23px;border:0;background:#fff;max-width:none;min-height:0}
+  & .world-room-photo::before {left:63%;top:-6px;background:var(--blue-tape);rotate:12deg}
+  & .world-room-investigate {height:auto}
+  & .world-file:nth-child(2) {grid-area:2/2;align-self:start;position:relative;background:var(--paper);border-radius:2px;
+    padding:22px 26px 26px;box-shadow:2px 3px #e0b6c6;border:1px solid #ecc2d3;mask:none}
+  & .world-file:nth-child(2)::after {left:auto;right:8%;top:-10px;width:72px;height:21px;rotate:8deg}
+  & .world-file:nth-child(n+3) {mask:none;clip-path:none;align-self:stretch;
+    border-radius:4px;border:1px solid var(--rule);border-top:7px solid var(--sky);padding:24px 28px 28px 42px;
+    box-shadow:2px 3px #a6bcdc;background:var(--punch),var(--paper);background-position:7px 8px,0 0}
+  & .world-file:nth-child(4) {border-top-color:var(--blush)}
+  & .world-file:nth-child(n+3)::before,& .world-cue-table::before {content:"";position:absolute;width:80px;height:24px;right:13%;top:-14px;rotate:8deg;background:var(--tape);clip-path:var(--cut)}
+  & .world-file:nth-child(4)::before,& .world-cue-table:nth-child(2)::before {rotate:-9deg;background:var(--blue-tape)}
+  & .world-file-group {margin:21px 0 0;padding:0;border:0}
+  & .world-file-group h4 {position:relative;width:fit-content;margin:0 0 10px;padding:1px 10px;background:var(--ice);border:0;font-weight:700;font-size:var(--text);color:var(--pen)}
+  & .world-file:nth-child(4) h4 {background:var(--rose);color:var(--ink)}
+  & .world-file-copy p+p {margin-top:9px}
+  /* 이야깃거리는 한 장씩 넘겨 읽는 메모지 두 묶음 */
+  & .world-cues {display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:start}
+  & .world-cue-table {display:block;position:relative;width:100%;margin:0;color:var(--ink);box-shadow:2px 3px #b3c7e3;border:1px solid var(--rule);background:var(--paper);border-collapse:separate;border-radius:5px;overflow:visible;counter-reset:hook}
+  & .world-cue-table+table {counter-reset:hook 4}
+  & .world-cue-table tbody {display:block;padding:5px 24px}
+  & .world-cue-table tr {counter-increment:hook;display:grid;grid-template-columns:1fr;padding:20px 0 19px;gap:8px;background:none}
+  & .world-cue-table tr+tr {border-top:1px dashed #a4bbd6}
+  & .world-cue-table :is(th,td) {display:block;padding:0;text-align:left;border:0;width:auto;min-width:0;font-size:var(--text);line-height:1.6}
+  & .world-cue-table th {display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);width:fit-content;background:linear-gradient(transparent 62%,#ffd0e1 62% 93%,transparent 93%)}
+  & .world-cue-table th::before {content:counter(hook,decimal-leading-zero);font:var(--code);padding:3px 9px;background:var(--ink);border-radius:4px;color:white}
+  & .world-cue-table:nth-child(2) th {background:linear-gradient(transparent 62%,#cbdfff 62% 93%,transparent 93%)}
+  @media(max-width:900px){
+    --pad:20px;
+    & .world-dossier:not(.is-away) {grid-template-columns:minmax(0,1fr)}
+    & .world-panorama {aspect-ratio:2.36}
+    & .world-intro {margin:17px 0 0;padding:15px 16px 16px 24px;rotate:0deg;gap:0}
+    & .world-intro::after {display:none}
+    & .world-file-list:has(.world-file:first-child:not(.is-away)) {grid-template-columns:1fr;grid-template-rows:auto;gap:18px}
+    & .world-file:first-child h3,& .world-file:first-child .world-file-copy>p,& .world-room-photo,& .world-file:nth-child(2) {grid-area:auto}
+    & .world-room-photo {width:min(97%,540px)}
+    & .world-file:first-child h3 {margin:0}
+    & .world-file:first-child .world-file-copy>p {padding:0}
+    & .world-file-list,& .world-cues {grid-template-columns:minmax(0,1fr)}
+  }
+  @media(max-width:700px){
+    --pad:14px;
+    & .ga-tabs {display:grid;grid-template-columns:1fr 1.33fr 1fr;padding:0 4px;gap:4px}
+    & .ga-tabs button {padding:5px 2px;font-size:clamp(12px,3.4vw,14px);min-height:43px;border-radius:7px 7px 0 0}
+    & .ga-tabs::after {display:none}
+    & .world-dossier,& .world-ideas {border-radius:5px;padding:17px var(--pad) 20px}
+    & .section-heading {gap:8px;margin:0 0 16px}
+    & .section-heading h2 {font-size:16px}
+    & .section-heading>span {font-size:12px}
+    & .world-panorama {border-width:5px;aspect-ratio:2.18}
+    & .world-intro {padding:12px 12px 12px 22px}
+    & :is(.world-lead,.world-file-copy,.world-cue-copy) p {font-size:15px;line-height:1.7}
+    & .world-file-list:has(.world-file:first-child:not(.is-away)) {gap:16px;margin-top:20px;padding-top:21px}
+    & .world-file h3 {font-size:18px;gap:9px}
+    & .world-file h3::before {height:28px;width:31px;font-size:13px}
+    & .world-room-photo {padding:7px 7px 15px}
+    & .world-file:nth-child(2) {margin-top:6px;padding:16px 15px}
+    & .world-file:nth-child(n+3) {padding:15px 12px 17px 25px;background-position:2px 8px,0 0}
+    & .world-file-group {margin-top:14px}
+    & .world-cue-table tbody {padding:0 15px}
+    & .world-file:nth-child(n+3)::before,& .world-cue-table::before {width:53px;height:16px;right:8%;top:-9px}
+    & .world-cues,& .world-file-list {gap:24px}
+    & .section-heading {margin-bottom:21px}
+    & .world-cue-table tr {padding-block:15px}
+  }
+}
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */

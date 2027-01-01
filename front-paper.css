@@ -1,0 +1,101 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* The outer page keeps the existing persistent navigation. */
+/* The original navigation stays on top. Only its document area is capped.
+   Reserve equal gutters on both sides in the independently scrolling frame. */
+html.ig-frame-shell .site-shell > .ig-delight-ribbon {
+  position: fixed; z-index: 110; inset: 0 0 auto; width: auto;
+}
+html.ig-frame-shell .site-shell > .ig-delight-ribbon + header {margin-top: 8px;}
+html.ig-frame-shell .site-shell > header > nav[aria-label] > a[aria-current="page"] {
+  position: relative;
+  box-shadow: none;
+}
+html.ig-frame-shell .site-shell > header > nav[aria-label] > a[aria-current="page"]::after {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  block-size: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--ink);
+  pointer-events: none;
+  content: "";
+}
+@media (min-width: 1200px) {
+  html.ig-frame-shell body {padding-inline: 0;}
+  html.ig-frame-shell .site-shell {
+    box-sizing: border-box;
+    width: min(calc(100vw / var(--big,1) - 64px), 1360px);
+    max-width: none;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  html.ig-frame-shell .site-shell > header > nav[aria-label] {display:flex;flex-flow:row nowrap;}
+  html.ig-frame-shell .site-shell > header > nav[aria-label] > a {font-size:18px;}
+  html.ig-frame-shell .site-shell > header .brand {font-size:24px;}
+}
+html.ig-wide-route { scrollbar-gutter:stable both-edges }
+@media (min-width:1200px) {
+  html.ig-wide-route .site-shell {width:min(calc(100vw / var(--big,1) - 64px),1360px);max-width:none;margin-inline:auto;padding-inline:0}
+}
+/* Stationery for the three independent entries. No selectors cross route frames. */
+.ig-frame-content body:is(.page-index,.page-world,.page-starts) {
+  --ink:#1b233c;
+  --muted: #505e7a;
+  --paper: #fffefd;
+  --sky: #bbd5fc;
+  --ice: #e7f1ff;
+  --rule: #b4c8e8;
+  --blush: #ffbad2;
+  --rose: #ffe0ec;
+  --pen: #315889;
+  --tape: repeating-linear-gradient(130deg,#ffffff66 0 4px,transparent 4px 9px), #ff9fc2cb;
+  --blue-tape: repeating-linear-gradient(130deg,#fafcff99 0 4px,transparent 4px 9px), #98bbefbd;
+  --dots: radial-gradient(#6689c884 1.15px,transparent 1.35px) 0 0 / 6px 6px;
+  --ruling: repeating-linear-gradient(0deg,transparent 0 31px,#d6e4fb 31px 32px);
+  --cut: polygon(0 3%,2% 14%,0 26%,2% 39%,0 52%,2% 66%,0 78%,2% 92%,0 100%,100% 98%,98% 82%,100% 70%,98% 58%,100% 47%,98% 33%,100% 21%,98% 10%,100% 0);
+  --beat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 32'%3E%3Cpath d='M0 17H35L39 14L43 20L47 17H53L57 2L62 30L67 10L71 17H80L83 15L86 17H124' stroke='%23233454' stroke-width='1.7' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  color: var(--ink);
+  --edge:#344365;
+  --sheet:linear-gradient(103deg,#d7eaff 0%,#e5efff 47%,#ffe5ee 100%);
+  --grid: linear-gradient(#a1bfed42 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#a1bfed42 1px,transparent 1px) 0 0/26px 26px;
+  --pulse:linear-gradient(90deg,#ff9dbc,#2c3e60 47%,#ff9dbc 62%,#8bb5f7);
+  --spine:#a2b6d8;
+  background:var(--grid),radial-gradient(ellipse 60% 70% at 5% 10%,#ffe7f18f,transparent),radial-gradient(ellipse 60% 85% at 97% 72%,#d6e8ffad,transparent),#f6f8ff;
+  --text:clamp(15px,.75rem + .4vw,18px);
+  --small:clamp(13px,.63rem + .36vw,16px);
+  --head:clamp(18px,.9rem + .5vw,23px);
+  --pink:var(--blush);--blue:var(--sky);--bluepaper:var(--ice);--pinkpaper:#ffeaf1;
+  --depth:2px 3px 0 var(--edge),5px 6px #b9d1f482;
+  --code:700 15px/1.4 Consolas,monospace;
+  --dash:repeating-linear-gradient(123deg,transparent 0 4px,#fff 4px 8px);
+  --punch:radial-gradient(circle,#88a2c8 2px,#d9e7fa 3px,transparent 4px) 0 0/14px 26px repeat-y;
+  --barcode:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 7px,var(--ink) 7px 11px,transparent 11px 14px,var(--ink) 14px 15px,transparent 15px 19px);
+  & .site-shell main {padding-top:12px;min-width:0}
+  & .page-masthead { padding-block:16px 24px; margin:0 0 30px; border:0; position:relative; }
+  & .page-masthead>span:first-child {color:var(--pen);font:bold 14px/1.4 Consolas,monospace;letter-spacing:.12em}
+  & .page-masthead h1 {width:fit-content;margin:7px 0 10px;color:var(--ink);font-size:clamp(30px,1.4rem + 1.5vw,45px);font-weight:800;line-height:1.17;letter-spacing:-.045em;background:linear-gradient(transparent 69%,var(--blush) 69% 94%,transparent 94%)}
+  & .page-masthead p {font-size:var(--text);color:#384361;margin:0;line-height:1.58;text-wrap:pretty}
+  & .page-masthead::after {content:"";display:block;position:absolute;inset:auto 0 -11px;width:100%;height:23px;pointer-events:none;background:var(--beat) center/91px 23px no-repeat,var(--pulse) center 53%/100% 1px no-repeat}
+  & .site-shell main :is(#profile,#world) .section-heading {display:flex;align-items:center;gap:13px;min-height:0;padding:0;margin:0 0 18px;border:0;background:none;box-shadow:none;color:var(--ink)}
+  & .site-shell main :is(#profile,#world) .section-heading h2 {font:bold clamp(17px,.9rem + .3vw,20px)/1.4 Consolas,monospace;letter-spacing:.045em;margin:0;color:var(--ink)}
+  & .site-shell main :is(#profile,#world) .section-heading>span {font-size:var(--small);color:var(--pen);line-height:1.45}
+  & .site-shell main :is(#profile,#world) .section-heading::after {content:"";flex:1;min-width:15px;height:8px;border:0;background:repeating-linear-gradient(125deg,#95b6e9 0 2px,transparent 2px 6px)}
+  & main :is(button,summary,a):focus-visible { outline:3px solid #355690;outline-offset:3px }
+  & main :is(button,a,summary) {touch-action:manipulation}
+  & main :is(button,a,summary):active {translate:0 1px}
+  & footer {margin-top:52px;font-size:14px;padding:22px 0 28px;border-color:var(--rule);color:var(--edge)}
+  & footer a {color:var(--edge)}
+  @media(max-width:700px) {
+    & .site-shell {width:calc(100% - 36px)}
+    & .site-shell main {padding-top:0}
+    & .page-masthead {padding-block:13px 17px;margin-bottom:25px}
+    & .page-masthead>span:first-child {font-size:12px}
+    & .page-masthead h1 {font-size:29px;margin:5px 0 8px}
+    & .page-masthead p {font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
+    & .site-shell main :is(#profile,#world) .section-heading {gap:9px;margin-bottom:13px}
+    & .site-shell main :is(#profile,#world) .section-heading>span {font-size:12px}
+    & footer {font-size:12px;margin-top:38px}
+  }
+  @media(max-width:355px){& .site-shell {width:calc(100% - 28px)}}
+}
